@@ -109,7 +109,7 @@
     if (rootNode.nodeType !== 1 || skip(rootNode)) return;
     doAttrs(rootNode);
     var w = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
-      acceptNode: function(x){ return (x.nodeType === 1 && (SKIP.test(x.tagName) || x.classList.contains('dil-sel'))) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+      acceptNode: function(x){ return (x.nodeType === 1 && (SKIP.test(x.tagName) || x.classList.contains('dil-sel') || x.hasAttribute('data-dil-yok'))) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
     });
     var x; while ((x = w.nextNode())) { if (x.nodeType === 3) doText(x); else doAttrs(x); }
   }
