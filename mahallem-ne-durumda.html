@@ -184,6 +184,8 @@
   .hizli{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .hizli button{font:inherit;font-size:.86rem;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;cursor:pointer;transition:.18s}
   .hizli button:hover{border-color:var(--red);background:rgba(226,35,26,.2)}
+  .hizli .yfc{font-size:.86rem;font-weight:600;color:var(--blue);background:#fff;border-radius:999px;padding:6px 14px;text-decoration:none}
+  .hizli .yfc:hover{background:var(--red);color:#fff}
   .hizli button.on{background:var(--red);border-color:var(--red)}
   .sonuc{border:1px solid var(--line);border-top:4px solid var(--red);border-radius:16px;background:rgba(255,255,255,.92);padding:26px;box-shadow:0 14px 34px rgba(10,42,94,.08)}
   .sonuc.yeni{animation:gel .45s ease both}
@@ -224,6 +226,16 @@
   .cta .btns a{margin:0}
   .cta .btns .sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
   .cta .btns .sec:hover{background:var(--red);border-color:var(--red)}
+  .yf{margin:22px 0 0;border-radius:16px;background:linear-gradient(135deg,#0a2a5e,#143d82);color:#fff;padding:28px 26px;position:relative;overflow:hidden}
+  .yf::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(226,35,26,.18);filter:blur(10px)}
+  .yf-ic{position:relative;z-index:1}
+  .yf h2{font-size:clamp(1.35rem,3vw,1.75rem);line-height:1.2;margin-bottom:12px}
+  .yf p{color:#d3dcec;font-weight:300;font-size:.98rem;margin-bottom:10px}
+  .yf-btn{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .yf-btn a{text-decoration:none;font-weight:600;font-size:.92rem;padding:11px 18px;border-radius:10px;background:#fff;color:var(--blue);transition:.2s}
+  .yf-btn a:hover{background:var(--red);color:#fff}
+  .yf-btn a+a{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .yf-btn a+a:hover{background:var(--red);border-color:var(--red)}
   .cta-k{display:block;font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ff8a80;margin-bottom:8px}
 </style>
 
@@ -313,6 +325,22 @@
       <p class="s-not" id="s-yorum"></p>
     </div>
 
+
+    <div class="yf" id="yeni-fikirtepe">
+      <div class="yf-ic">
+        <small class="cta-k">Yeni binalara mı bakıyorsunuz?</small>
+        <h2>Yeni Fikirtepe ve Emlak Konut etapları</h2>
+        <p>Yukarıdaki rakamlar 2017’deki eski bina stoğunu gösterir. Emlak Konut’un Yeni Fikirtepe’de yaptığı 19 etaptaki yeni konutlar bu tabloda yer almaz; Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Mayıs 2026’da bölgede 11.729 bağımsız bölümün tamamlandığını açıkladı.</p>
+        <p>Yeni bir sitede daire bakarken de aynı soruları sorun: etabın yapı ruhsatı tarihi, yapı denetim firması ve iskân durumu. Etap etap teslim tarihlerini, vaziyet planını ve kat planlarını sitemizde bulabilirsiniz.</p>
+        <div class="yf-btn">
+          <a href="etaplar.html">Etapları inceleyin</a>
+          <a href="teslim-takvimi.html">Teslim takvimi</a>
+          <a href="fikirtepe-satilik-daire.html">Satılık daireler</a>
+          <a href="fikirtepe-kiralik-daire.html">Kiralık daireler</a>
+        </div>
+      </div>
+    </div>
+
     <div class="gtitle" style="margin-top:42px">Kadıköy’ün 21 mahallesi tek bakışta</div>
     <p class="aciklama">Ağır veya çok ağır hasar beklenen binaların mahalledeki tüm binalara oranı. Bir satıra dokunarak o mahalleyi açabilirsiniz.</p>
     <div class="liste" id="liste" data-dil-yok></div>
@@ -358,6 +386,7 @@
     var b=document.createElement('button');b.type='button';b.textContent=n;
     b.onclick=function(){goster(V.findIndex(function(r){return r[0]===n}),true)};hz.appendChild(b);
   });
+  var yb=document.createElement('a');yb.href='#yeni-fikirtepe';yb.className='yfc';yb.textContent='Yeni Fikirtepe (Emlak Konut)';yb.onclick=function(e){e.preventDefault();document.getElementById('yeni-fikirtepe').scrollIntoView({behavior:'smooth',block:'center'})};hz.appendChild(yb);
   var sirali=V.map(function(r,i){return i}).sort(function(a,b){return V[b].o-V[a].o});
   var L=document.getElementById('liste');
   sirali.forEach(function(i){
@@ -377,7 +406,7 @@
     else{roz.textContent='Kadıköy ortalaması civarında';roz.className='rozet orta';}
     var sira=sirali.indexOf(i)+1;
     y=r[0]+' mahallesindeki '+fmt(r[1])+' binanın '+fmt(r[2])+' tanesinde olası büyük depremde ağır ya da çok ağır hasar bekleniyor. Bu oran Kadıköy’ün 21 mahallesi arasında '+sira+'. sırada.';
-    if(r[0]==='Fikirtepe')y+=' Rakamlar 2017 bina envanterine dayanır; kentsel dönüşümle yenilenen yeni yapılar bu tabloda yer almaz.';
+    if(r[0]==='Fikirtepe')y+=' Rakamlar 2017 bina envanterine dayanır; Yeni Fikirtepe’deki yeni yapılar bu tabloda yer almaz (aşağıya bakın).';
     document.getElementById('s-yorum').textContent=y;
     document.getElementById('k-mah').style.width=(r.o/MAX*100)+'%';
     document.getElementById('k-ilce').style.width=(ORT/MAX*100)+'%';
