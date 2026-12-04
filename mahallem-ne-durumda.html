@@ -176,7 +176,7 @@
 <style>
   .kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
   .sorgu{margin:26px 0 18px;background:var(--blue);border-radius:18px;padding:26px 26px 22px;color:#fff;box-shadow:0 18px 40px -18px rgba(10,42,94,.55)}
-  .sorgu label{display:block;font-weight:700;font-size:1.05rem;margin-bottom:12px}
+  .sorgu label{display:block;margin-top:0;font-weight:700;font-size:1.05rem;margin-bottom:12px}
   .secim{position:relative}
   .secim::after{content:'▾';position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--blue);pointer-events:none;font-size:1.1rem}
   .sorgu select{width:100%;appearance:none;-webkit-appearance:none;font:inherit;font-size:1.1rem;font-weight:600;color:var(--ink);background:#fff;border:none;border-radius:12px;padding:15px 18px;cursor:pointer}
@@ -236,6 +236,11 @@
   .yf-btn a:hover{background:var(--red);color:#fff}
   .yf-btn a+a{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
   .yf-btn a+a:hover{background:var(--red);border-color:var(--red)}
+  .sitekart{margin-top:0}
+  .sk-btn a{background:var(--blue)!important;color:#fff!important;border:none!important}
+  .sk-btn a:hover{background:var(--red)!important}
+  .sk-btn a+a{background:var(--soft)!important;color:var(--blue)!important;border:1px solid var(--line)!important}
+  .sitekart .s-not b{color:var(--blue)}
   .cta-k{display:block;font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ff8a80;margin-bottom:8px}
 </style>
 
@@ -302,6 +307,49 @@
         <select id="mah" data-dil-yok aria-label="Mahalle"></select>
       </div>
       <div class="hizli" id="hizli" data-dil-yok></div>
+      <label for="site" style="margin-top:18px">Ya da sitenizi seçin</label>
+      <div class="secim">
+        <select id="site" data-dil-yok aria-label="Site">
+          <option value="" selected>Site seçin</option>
+          <option value="ek">Emlak Konut Yeni Fikirtepe</option>
+          <option>1071 Kadıköy</option>
+          <option>Alya Life Residence</option>
+          <option>Anka Evim Kadıköy</option>
+          <option>Brooklyn Life</option>
+          <option>Brooklyn Park</option>
+          <option>Concord İstanbul</option>
+          <option>Concord İstanbul 2. Etap</option>
+          <option>Evinpark Kadıköy</option>
+          <option>Fortis Sinanlı</option>
+          <option>İki Yaka Fikirtepe</option>
+          <option>İstanbul 216</option>
+          <option>İstanbul 216 2. Etap</option>
+          <option>Mina Towers</option>
+          <option>Obaköy Haldız</option>
+          <option>Optimist Residence</option>
+          <option>Pırlanta Göztepe</option>
+          <option>Renovia İstanbul</option>
+          <option>Şua Elite Concept</option>
+          <option>The Mandarins</option>
+          <option>Torkam Sitesi</option>
+          <option>Uplife Kadıköy</option>
+          <option>Yenitepe Kadıköy</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sonuc sitekart" id="sitekart" hidden aria-live="polite">
+      <div class="s-ust">
+        <div><small>Site bilgisi</small><h2 id="sk-ad" data-dil-yok></h2></div>
+        <span class="rozet orta">Site bazında veri yayımlanmadı</span>
+      </div>
+      <p class="s-not">İBB’nin deprem senaryosu mahalle düzeyinde yayımlanır ve tek tek siteler için kamuya açık bir hasar tahmini yoktur. Ayrıca rakamlar 2017 bina envanterine dayanır; <b id="sk-ad2" data-dil-yok></b> 2017’den sonra tamamlandıysa bu rakamlara hiç girmemiştir.</p>
+      <p class="s-not">Sitenizin durumunu öğrenmek için en sağlam yol binanın kendi belgeleridir: yapı ruhsatı tarihi (hangi deprem yönetmeliğine tabi olduğunu gösterir), zemin etüdü, yapı denetim raporları ve iskân. Binanın bulunduğu noktanın zemin tehlikesini AFAD’ın haritasından adresinizle kendiniz sorgulayabilirsiniz.</p>
+      <div class="yf-btn sk-btn">
+        <a href="https://tdth.afad.gov.tr/" target="_blank" rel="noopener">AFAD Deprem Tehlike Haritası</a>
+        <a href="satilik-deger.html">Dairemin değeri ne?</a>
+        <a href="https://wa.me/902163151515" target="_blank" rel="noopener">Belgeleri birlikte kontrol edelim</a>
+      </div>
     </div>
 
     <div class="sonuc" id="sonuc" aria-live="polite">
@@ -396,7 +444,7 @@
   });
   function say(el,son,onek){var t0=null,dur=700;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur);p=1-Math.pow(1-p,3);el.textContent=(onek||'')+fmt(Math.round(son*p));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
   function goster(i,kaydir){
-    var r=V[i];sel.value=i;
+    var r=V[i];sel.value=i;var _st=document.getElementById('site');if(_st&&_st.value){_st.value='';document.getElementById('sitekart').hidden=true;document.getElementById('sonuc').hidden=false;}
     document.getElementById('s-ad').textContent=r[0];
     say(document.getElementById('s-bina'),r[1]);say(document.getElementById('s-hasar'),r[2]);say(document.getElementById('s-can'),r[3]);
     document.getElementById('s-oran').textContent=yuz(r.o);
@@ -417,7 +465,15 @@
     if(kaydir)s.scrollIntoView({behavior:'smooth',block:'center'});
     try{history.replaceState(null,'','#'+encodeURIComponent(r[0]))}catch(e){}
   }
-  sel.onchange=function(){goster(+sel.value,false)};
+  var st=document.getElementById('site'),sk=document.getElementById('sitekart'),so=document.getElementById('sonuc');
+  st.onchange=function(){
+    if(st.value==='ek'){sk.hidden=true;so.hidden=false;document.getElementById('yeni-fikirtepe').scrollIntoView({behavior:'smooth',block:'center'});return}
+    if(!st.value){sk.hidden=true;so.hidden=false;return}
+    document.getElementById('sk-ad').textContent=st.value;document.getElementById('sk-ad2').textContent=st.value;
+    so.hidden=true;sk.hidden=false;sk.classList.remove('yeni');void sk.offsetWidth;sk.classList.add('yeni');
+    sk.scrollIntoView({behavior:'smooth',block:'center'});
+  };
+  sel.onchange=function(){st.value='';sk.hidden=true;so.hidden=false;goster(+sel.value,false)};
   var h=decodeURIComponent(location.hash.slice(1)),bas=V.findIndex(function(r){return r[0].toLocaleLowerCase('tr')===h.toLocaleLowerCase('tr')});
   goster(bas>=0?bas:10,false);
 })();
