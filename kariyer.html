@@ -276,6 +276,7 @@ footer .logo{font-size:16px}
 </style>
 <script src="dil.js"></script>
 <style id="ios-zoom">/* iPhone, 16px altı yazılı kutuya dokununca sayfayı büyütür; telefonda engelle */@media (max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}</style>
+<link rel="stylesheet" href="tel/css/intlTelInput.min.css"><link rel="stylesheet" href="tel/css/tel-kontrol.css?v=20261205">
 </head>
 <body>
 
@@ -534,7 +535,7 @@ footer .logo{font-size:16px}
         <input type="hidden" name="_subject" value="🧲 Yeni Danışman Adayı Başvurusu">
         <div class="frow">
           <div class="fgroup"><label for="ad">Ad Soyad *</label><input id="ad" name="ad_soyad" required autocomplete="name"></div>
-          <div class="fgroup"><label for="tel">Telefon *</label><input id="tel" name="telefon" type="tel" required autocomplete="tel" placeholder="05__ ___ __ __"></div>
+          <div class="fgroup"><label for="tel">Telefon *</label><input id="tel" name="telefon" type="tel" required autocomplete="tel" placeholder="5XX XXX XX XX"></div>
         </div>
         <div class="fgroup"><label for="mail">E-posta</label><input id="mail" name="eposta" type="email" autocomplete="email"></div>
         <div class="frow">
@@ -674,5 +675,6 @@ form.addEventListener('submit',function(ev){
 });
 </script>
 <script src="telif.js" defer></script>
+<script src="tel/js/tel-i18n.js?v=20261205"></script><script src="tel/js/intlTelInputWithUtils.min.js?v=20261205"></script><script src="tel-kontrol.js?v=20261205"></script>
 </body>
 </html>
