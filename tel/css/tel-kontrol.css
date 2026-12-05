@@ -1,0 +1,8 @@
+/* Sitenin form alanı stiline uyumlu telefon kutusu (tel-kontrol.js) */
+.tel-kap{display:block;width:100%}
+.tel-kap .iti__tel-input,.tel-kap input[type=tel]{width:100%}
+.tel-kap .iti__search-input{font-size:16px;padding:10px 12px 10px 38px}
+.tel-kap .iti__dropdown-content{border-radius:12px;box-shadow:0 12px 32px rgba(5,10,48,.18);z-index:10000}
+.tel-kap .iti__selected-dial-code{color:#050A30;font-weight:600}
+.tel-gecersiz{border-color:#DC1C2E!important;box-shadow:0 0 0 3px rgba(220,28,46,.12)!important}
+.tel-hata{margin-top:6px;font-size:13px;line-height:1.4;color:#DC1C2E}
