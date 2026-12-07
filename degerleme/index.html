@@ -24,7 +24,7 @@ header img{height:26px}
 .eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--nav2)}
 h1{font-size:clamp(30px,6vw,46px);line-height:1.1;font-weight:700;margin:12px 0 14px;letter-spacing:-.02em;text-wrap:balance}
 .lead{color:var(--ant);font-size:17.5px;margin:0 0 24px;max-width:600px}
-.cta{display:grid;gap:10px}@media(min-width:620px){.cta{grid-template-columns:1fr 1fr}}
+.cta{display:grid;gap:10px}#kayit{scroll-margin-top:10px}@media(min-width:620px){.cta{grid-template-columns:1fr 1fr}}
 .btn{display:block;width:100%;font:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:15px 18px;background:var(--nav);color:#fff;cursor:pointer;min-height:54px;text-align:center;text-decoration:none}
 .btn.alt{background:#fff;color:var(--nav);border:1px solid var(--nav)}
 .btn[disabled]{opacity:.6}
@@ -42,6 +42,7 @@ label.f span i{font-style:normal;font-weight:500;color:var(--mut)}
 input,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #cfd6df;border-radius:10px;padding:12px;min-height:48px}
 .bad input,.bad select{border-color:var(--err)}
 .em{display:block;color:var(--err);font-size:13px;margin-top:4px}
+.odalar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.odalar label{position:relative}.odalar input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.odalar span{display:grid;place-items:center;height:52px;border:1px solid #cfd6df;border-radius:10px;font-weight:700;cursor:pointer}.odalar input:checked+span{background:var(--nav);color:#fff;border-color:var(--nav)}.odalar input:focus-visible+span{outline:3px solid #9cc0ee}
 .chips{display:grid;gap:8px}
 .chips label{display:flex;gap:10px;align-items:center;border:1px solid #cfd6df;border-radius:10px;padding:12px;cursor:pointer;font-size:15px}
 .chips input{width:18px;height:18px;min-height:0;margin:0;flex:none}
@@ -86,13 +87,12 @@ footer{border-top:1px solid var(--ln);padding:20px 0 calc(30px + env(safe-area-i
   <form id="f1" novalidate>
    <div class="g two">
     <label class="f" data-k="projeId"><span>Proje</span><select name="projeId"><option value="">Yükleniyor…</option></select><small class="em"></small></label>
-    <label class="f" data-k="oda"><span>Oda sayısı</span><select name="oda"><option value="">Seçin</option></select><small class="em"></small></label>
+    <div class="f" data-k="oda" style="grid-column:1/-1"><span style="display:block;font-size:14px;font-weight:600;margin:0 0 6px">Oda sayısı</span><div class="odalar" id="odalar"></div><small class="em"></small></div>
     <label class="f" data-k="m2"><span>Brüt m²</span><input name="m2" inputmode="numeric" placeholder="ör. 122"><small class="em"></small></label>
     <label class="f"><span>Kat <i>(isteğe bağlı)</i></span><input name="kat" inputmode="numeric" placeholder="ör. 6"></label>
     <label class="f"><span>Cephe <i>(isteğe bağlı)</i></span><select name="cephe"><option value="">Bilmiyorum</option><option>Kuzey</option><option>Güney</option><option>Doğu</option><option>Batı</option><option>Köşe / çift cephe</option></select></label>
     <label class="f"><span>Manzara <i>(isteğe bağlı)</i></span><select name="manzara"><option value="">Yok / bilmiyorum</option><option>Şehir</option><option>Site içi / peyzaj</option><option>Deniz</option></select></label>
    </div>
-   <div style="margin-top:16px" data-k="niyet"><span style="display:block;font-size:14px;font-weight:600;margin:0 0 8px">Niyetiniz</span><div class="chips" id="niyet"></div><small class="em"></small></div>
    <p class="small" id="projeNot" style="margin:12px 0 0">Listede projeniz yoksa henüz güvenilir veri olmadığı içindir; kayıt olursanız sizin için ayrıca bakarız.</p>
    <button class="btn" id="b1" style="margin-top:16px">Değerimi göster</button>
    <p class="msg" id="m1" role="alert"></p>
@@ -102,7 +102,7 @@ footer{border-top:1px solid var(--ln);padding:20px 0 calc(30px + env(safe-area-i
  <section id="sonuc" hidden aria-live="polite"></section>
 
  <section id="kayit" hidden>
-  <h2>Takibe alın</h2><p class="sub">Analizinizi kaydedin; değer ve piyasa değişikliklerini size özel sayfanızdan takip edin.</p>
+  <h2>Dairenizin takibini başlatın</h2><p class="sub">İsteğe bağlı. Değer ve piyasa değişikliklerini size özel sayfanızdan takip edin; ihtiyaç duyduğunuzda Umut Tokkuş'a tek dokunuşla ulaşın.</p>
   <form id="f2" novalidate>
    <div class="g two">
     <label class="f" data-k="ad"><span>Adınız soyadınız</span><input name="ad" autocomplete="name"><small class="em"></small></label>
@@ -112,6 +112,7 @@ footer{border-top:1px solid var(--ln);padding:20px 0 calc(30px + env(safe-area-i
     <label class="f" data-k="fiyat" id="fiyatAlan" hidden><span>İlan fiyatınız (TL)</span><input name="fiyat" inputmode="numeric" placeholder="ör. 10.500.000"><small class="em"></small></label>
    </div>
    <div class="hp" aria-hidden="true"><label>Web sitesi<input name="web" tabindex="-1" autocomplete="off"></label></div>
+   <div style="margin-top:16px" data-k="niyet"><span style="display:block;font-size:14px;font-weight:600;margin:0 0 8px">Şu anki durumunuz</span><div class="chips" id="niyet"></div><small class="em"></small></div>
    <details style="margin-top:16px"><summary>Kişisel verilerin işlenmesine ilişkin aydınlatma metni</summary>
     <p><b>Veri sorumlusu:</b> UMT GROUP Gayrimenkul Yatırım Danışmanlık (RE/MAX Doğuş), Nuhoğlu Yenitepe Sitesi 2. Etap, Fikirtepe / Kadıköy · 0216 315 15 15.</p>
     <p><b>İşlenen veriler:</b> Ad soyad, telefon, isteğe bağlı e-posta ve bu formda verdiğiniz gayrimenkul bilgileri; sayfanızdaki tercih ve talepleriniz.</p>
@@ -122,7 +123,7 @@ footer{border-top:1px solid var(--ln);padding:20px 0 calc(30px + env(safe-area-i
    <label class="cb" data-k="kvkk"><input type="checkbox" name="kvkk"><span>Aydınlatma metnini okudum. <small class="em"></small></span></label>
    <label class="cb"><input type="checkbox" name="izin"><span>Değer ve piyasa güncellemeleri ile talep ettiğim hizmetlerle ilgili WhatsApp / telefon ile bilgilendirilmek istiyorum. <i class="small">(İsteğe bağlı.)</i></span></label>
    <label class="cb"><input type="checkbox" name="pazarlama"><span>RE/MAX Doğuş’un kampanya ve hizmet tanıtımlarını almak istiyorum. <i class="small">(İsteğe bağlı, ayrı onay.)</i></span></label>
-   <button class="btn" id="b2">Takibe al</button>
+   <button class="btn" id="b2">Takibi başlat</button>
    <p class="msg" id="m2" role="alert"></p>
   </form>
  </section>
@@ -138,14 +139,15 @@ const Q=new URLSearchParams(location.search),UTM=[Q.get('utm_source')||(Q.has('q
 const api=b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:'pd'},b))}).then(r=>r.json());
 const NIYET=[['takip','Sadece değerini takip ediyorum'],['dusunebilir','Satmayı düşünebilirim'],['satmak','Satmak istiyorum'],['satiyor','Şu anda kendim satıyorum'],['kira','Kiraya vermek istiyorum'],['destek','Profesyonel destek istiyorum']];
 $('niyet').innerHTML=NIYET.map((n,i)=>`<label><input type="radio" name="niyet" value="${n[0]}" ${i===0?'checked':''}>${n[1]}</label>`).join('');
-document.querySelector('[name=oda]').insertAdjacentHTML('beforeend',['1+1','2+1','3+1','4+1','5+1','1.5+1','2.5+1','3.5+1','4.5+1'].map(o=>`<option>${o}</option>`).join(''));
+document.addEventListener('change',e=>{if(e.target.name==='niyet')$('fiyatAlan').hidden=e.target.value!=='satiyor'});
+$('odalar').innerHTML=['1+1','2+1','3+1','4+1','5+1'].map(o=>`<label><input type="radio" name="oda" value="${o}"><span>${o}</span></label>`).join('');
 let G=null,R=null;
 api({islem:'fkProjeler',bolge:'fikirtepe'}).then(j=>{const s=document.querySelector('[name=projeId]');
   s.innerHTML='<option value="">Seçin</option>'+(j.projeler||[]).map(p=>`<option value="${esc(p.id)}">${esc(p.ad)}</option>`).join('');if((j.projeler||[]).length===1)s.selectedIndex=1}).catch(()=>{});
 const temizle=f=>{f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));f.querySelectorAll('.em').forEach(x=>x.textContent='')};
 const isaretle=(f,al)=>{let ilk=null;Object.entries(al||{}).forEach(([k,m])=>{const w=f.querySelector(`[data-k="${k}"]`);if(w){w.classList.add('bad');const e=w.querySelector('.em');if(e)e.textContent=m;ilk=ilk||w}});if(ilk)ilk.scrollIntoView({behavior:'smooth',block:'center'})};
 $('f1').addEventListener('submit',async e=>{e.preventDefault();const f=$('f1'),b=$('b1');if(b.disabled)return;temizle(f);$('m1').textContent='';
-  const v=n=>(f.elements[n]||{}).value||'';G={projeId:v('projeId'),oda:v('oda'),m2:v('m2'),kat:v('kat'),cephe:v('cephe'),manzara:v('manzara'),niyet:(f.querySelector('[name=niyet]:checked')||{}).value||'takip'};
+  const v=n=>n==='oda'?((f.querySelector('[name=oda]:checked')||{}).value||''):(f.elements[n]||{}).value||'';G={projeId:v('projeId'),oda:v('oda'),m2:v('m2'),kat:v('kat'),cephe:v('cephe'),manzara:v('manzara')};
   b.disabled=true;b.textContent='Hesaplanıyor…';try{R=await api(Object.assign({islem:'fkHizli',utm:UTM},G))}catch(x){R={ok:false,hata:'Bağlantı kurulamadı, lütfen tekrar deneyin.'}}
   b.disabled=false;b.textContent='Değerimi göster';
   if(!R.ok){$('m1').textContent=R.hata||'Hesaplanamadı.';return isaretle(f,R.alanlar)}
@@ -164,12 +166,15 @@ function sonucCiz(){const s=R.sonuc.satis,k=R.sonuc.kira,el=$('sonuc');el.hidden
     </div>
     <p class="note">Analiz tarihi ${tarih(s.tarih)} · ${esc(s.adim)}${s.ayiklanan?` · ${s.ayiklanan} aykırı ilan hesaba katılmadı`:''}.<br>${esc(R.sonuc.yontem)}<br><b>${esc(R.sonuc.uyari)}</b></p></div>`
    :`<div class="empty">Bu proje ve daire tipi için şu an güvenilir bir tahmin yapmaya yetecek kadar benzer ilan yok (${s.n}). Rakam uydurmak yerine size profesyonel bir değerlendirme hazırlayabiliriz; aşağıdan bilgilerinizi bırakmanız yeterli.</div>`);
-  $('fiyatAlan').hidden=G.niyet!=='satiyor';
-  $('b2').textContent=s.yeterli?'Takibe al':'Profesyonel değerlendirme iste';
+  $('fiyatAlan').hidden=true;
+  $('b2').textContent=s.yeterli?'Takibi başlat':'Profesyonel değerlendirme iste';
+  const wm=encodeURIComponent(`Merhaba Umut Bey, ${R.proje.ad} ${R.girdi.oda} ${R.girdi.m2} m² dairem için değerleme sonucunu gördüm, görüşmek istiyorum.`);
+  el.insertAdjacentHTML('beforeend',`<div class="cta" style="margin-top:16px"><a class="btn alt" href="#kayit">Dairemin takibini başlat</a><a class="btn alt" href="https://wa.me/${WA}?text=${wm}" target="_blank" rel="noopener">Umut Tokkuş'a WhatsApp'tan yaz</a></div><p class="small" style="margin-top:8px">Takip isteğe bağlıdır; analizinizi görmek için kayıt gerekmez.</p>`);
   el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('f2').addEventListener('submit',async e=>{e.preventDefault();const f=$('f2'),b=$('b2');if(b.disabled)return;temizle(f);$('m2').textContent='';
   const v=n=>{const x=f.elements[n];return x?(x.type==='checkbox'?x.checked:x.value.trim()):''};
+  G.niyet=(f.querySelector('[name=niyet]:checked')||{}).value||'takip';
   const niyet=R&&!R.sonuc.satis.yeterli&&G.niyet==='takip'?'destek':G.niyet;
   const d=Object.assign({islem:'fkBasvuru',bolge:'fikirtepe',utm:UTM},G,{niyet,ad:v('ad'),hitap:v('hitap'),tel:v('tel'),eposta:v('eposta'),fiyat:v('fiyat'),kvkk:v('kvkk'),izin:v('izin'),pazarlama:v('pazarlama'),web:v('web')});
   b.disabled=true;const eski=b.textContent;b.textContent='Kaydediliyor…';let j;try{j=await api(d)}catch(x){j={ok:false,hata:'Bağlantı kurulamadı.'}}
