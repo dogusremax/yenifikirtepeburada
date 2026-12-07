@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Gayrimenkulüm · Dairenizin bölgedeki yerini ücretsiz takip edin</title>
+<meta name="description" content="Dairenizi ekleyin; benzer ilanları, fiyat değişikliklerini ve piyasa hareketlerini size özel sayfanızdan ücretsiz takip edin. RE/MAX Doğuş.">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213a;--ant:#2f343b;--mut:#6b7280;--ln:#e5e7eb;--soft:#f5f6f8;--nav:#0f2a4d;--nav2:#1d4475;--err:#b42318;--ok:#1f6b45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.in{max-width:720px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--ln);padding:calc(12px + env(safe-area-inset-top)) 0 12px}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mark{font-weight:700;font-size:15px;color:var(--nav)}.mark small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+header img{height:26px}
+.hero{padding:34px 0 10px}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--nav2)}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;font-weight:700;margin:10px 0 12px;letter-spacing:-.015em;text-wrap:balance}
+.lead{color:var(--ant);font-size:17px;margin:0}
+.ben{list-style:none;padding:0;margin:20px 0 6px;display:grid;gap:10px}
+.ben li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+.ben li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--nav);margin-top:8px}
+form{margin:22px 0 40px}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:700;font-size:18px;margin:0 0 12px;padding:0}
+.g{display:grid;gap:12px}@media(min-width:620px){.g.two{grid-template-columns:1fr 1fr}}
+label.f{display:block}
+label.f span{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+label.f span i{font-style:normal;font-weight:500;color:var(--mut)}
+input,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #cfd6df;border-radius:10px;padding:12px;min-height:48px}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #9cc0ee;outline-offset:2px}
+.bad input,.bad select{border-color:var(--err)}
+.em{display:block;color:var(--err);font-size:13px;margin-top:4px;min-height:0}
+.chips{display:grid;gap:8px}
+.chips label{display:flex;gap:10px;align-items:center;border:1px solid #cfd6df;border-radius:10px;padding:12px;cursor:pointer;font-size:15px}
+.chips input{width:18px;height:18px;min-height:0;margin:0;flex:none}
+.chips label:has(input:checked){border-color:var(--nav);background:#f2f6fb}
+.cb{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:0 0 12px}
+.cb input{width:20px;height:20px;min-height:0;flex:none;margin:2px 0 0}
+details{background:var(--soft);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:13.5px;color:var(--ant)}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details p{margin:8px 0 0}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:15px 18px;background:var(--nav);color:#fff;cursor:pointer;min-height:54px;text-align:center;text-decoration:none}
+.btn.alt{background:#fff;color:var(--nav);border:1px solid var(--nav)}
+.btn[disabled]{opacity:.6}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{color:var(--err);font-weight:600;font-size:14.5px;margin:10px 0 0;min-height:20px}
+.ok{padding:30px 0 50px}
+.ok h2{font-size:26px;margin:0 0 8px}
+.kod{font:700 28px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;background:var(--soft);border-radius:10px;padding:14px;text-align:center;margin:12px 0}
+.ok .g{margin-top:16px}
+.small{font-size:13.5px;color:var(--mut)}
+footer{border-top:1px solid var(--ln);padding:20px 0 calc(30px + env(safe-area-inset-bottom));font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div class="in"><div class="mark" id="mark">RE/MAX Doğuş<small>Gayrimenkulüm</small></div><img src="/assets/dogus-logo.png" alt="RE/MAX Doğuş"></div></header>
+<main class="in" id="app">
+ <div class="hero">
+  <div class="eyebrow">Ücretsiz · üyelik yok</div>
+  <h1 id="baslik">Dairenizin bölgedeki yerini her hafta görün.</h1>
+  <p class="lead" id="alt">Dairenizi ekleyin; size özel sayfanızda benzer ilanları, fiyat değişikliklerini ve piyasa hareketlerini takip edin. Satıyor olmanız gerekmez.</p>
+  <ul class="ben">
+   <li>Benzer dairelerin ilan fiyatları ve sizin dairenizin aralarındaki yeri</li>
+   <li>Yeni çıkan, fiyatı düşen ve yayından kalkan ilanlar</li>
+   <li>Kendiniz satıyorsanız: rakip ilanlara göre fiyat konumunuz ve satış takibi</li>
+  </ul>
+ </div>
+ <form id="frm" novalidate>
+  <fieldset><legend>Gayrimenkulünüz</legend><div class="g two" id="yer"></div>
+   <div class="g two" style="margin-top:12px">
+    <label class="f" data-k="oda"><span>Oda sayısı</span><select name="oda"><option value="">Seçin</option></select><small class="em"></small></label>
+    <label class="f" data-k="m2"><span>Brüt m²</span><input name="m2" inputmode="numeric" placeholder="ör. 145"><small class="em"></small></label>
+    <label class="f" data-k="kat"><span>Kat <i>(isteğe bağlı)</i></span><input name="kat" placeholder="ör. 7"><small class="em"></small></label>
+    <label class="f" data-k="tip"><span>Tip</span><select name="tip"><option>Daire</option><option>Dubleks</option><option>Bahçe katı</option><option>Çatı katı</option><option>Rezidans</option></select></label>
+    <label class="f" data-k="kullanim"><span>Kullanım <i>(isteğe bağlı)</i></span><select name="kullanim"><option value="">Seçin</option><option>Kendim oturuyorum</option><option>Kiracılı</option><option>Boş</option></select></label>
+   </div></fieldset>
+  <fieldset data-k="niyet"><legend>Şu anki durumunuz</legend><div class="chips" id="niyet"></div><small class="em"></small></fieldset>
+  <fieldset id="satisAlan" hidden><legend>İlanınız</legend><div class="g two">
+    <label class="f" data-k="fiyat"><span>İlan fiyatı (TL)</span><input name="fiyat" inputmode="numeric" placeholder="ör. 18.500.000"><small class="em"></small></label>
+    <label class="f" data-k="ilanLink"><span>İlan bağlantısı <i>(isteğe bağlı)</i></span><input name="ilanLink" inputmode="url" placeholder="https://www.sahibinden.com/ilan/…"><small class="em"></small></label></div></fieldset>
+  <fieldset><legend>Size ulaşabilmemiz için</legend><div class="g two">
+    <label class="f" data-k="ad"><span>Adınız soyadınız</span><input name="ad" autocomplete="name"><small class="em"></small></label>
+    <label class="f" data-k="hitap"><span>Hitap</span><select name="hitap"><option value="">Yalnız adımla</option><option>Bey</option><option>Hanım</option></select></label>
+    <label class="f" data-k="tel"><span>Cep telefonu</span><input name="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx"><small class="em"></small></label>
+    <label class="f" data-k="eposta"><span>E-posta <i>(isteğe bağlı)</i></span><input name="eposta" inputmode="email" autocomplete="email"><small class="em"></small></label></div>
+   <div class="hp" aria-hidden="true"><label>Web sitesi<input name="web" tabindex="-1" autocomplete="off"></label></div></fieldset>
+  <fieldset><legend>Onaylar</legend>
+   <details><summary>Kişisel verilerin işlenmesine ilişkin aydınlatma metni</summary>
+    <p><b>Veri sorumlusu:</b> UMT GROUP Gayrimenkul Yatırım Danışmanlık (RE/MAX Doğuş), Nuhoğlu Yenitepe Sitesi 2. Etap, Fikirtepe / Kadıköy · 0216 315 15 15.</p>
+    <p><b>İşlenen veriler:</b> Ad soyad, telefon, isteğe bağlı e-posta ve gayrimenkulünüze ilişkin bu formda verdiğiniz bilgiler; sayfanızdaki tercihleriniz ve talepleriniz.</p>
+    <p><b>Amaç:</b> Size özel gayrimenkul takip sayfanızı oluşturmak ve güncel tutmak, talep ettiğiniz hizmetleri (değerleme, görüşme, randevu vb.) yerine getirmek, verdiğiniz onaylar kapsamında sizinle iletişim kurmak.</p>
+    <p><b>Hukuki sebep:</b> Talep ettiğiniz hizmetin sunulması (KVKK m.5/2-c) ve iletişim için açık rızanız (m.5/1). Verileriniz yurt içinde, yalnız bu hizmet için kullanılır; üçüncü kişilere satılmaz, pazarlama için devredilmez.</p>
+    <p><b>Haklarınız:</b> KVKK m.11 kapsamında bilgi talep etme, düzeltme, silme ve itiraz haklarınızı 0216 315 15 15 ya da sayfanızdaki “Bildirim almak istemiyorum” bağlantısıyla kullanabilirsiniz.</p>
+   </details>
+   <label class="cb" data-k="kvkk"><input type="checkbox" name="kvkk"><span>Aydınlatma metnini okudum. <small class="em"></small></span></label>
+   <label class="cb"><input type="checkbox" name="izin"><span>Sayfamdaki güncellemeler, piyasa raporu ve talep ettiğim hizmetlerle ilgili WhatsApp / telefon ile bilgilendirilmek istiyorum. <i class="small">(İsteğe bağlı — onay vermeden de sayfanızı alırsınız.)</i></span></label>
+   <label class="cb"><input type="checkbox" name="pazarlama"><span>RE/MAX Doğuş’un kampanya ve hizmet tanıtımlarını almak istiyorum. <i class="small">(İsteğe bağlı, ayrı onay.)</i></span></label>
+  </fieldset>
+  <button class="btn" id="gonder" type="submit">Sayfamı oluştur</button>
+  <p class="msg" id="msg" role="alert"></p>
+  <p class="small">Onaylarınızı istediğiniz zaman sayfanızdan geri alabilirsiniz.</p>
+ </form>
+</main>
+<footer><div class="in">RE/MAX Doğuş · Umut Tokkuş, Broker · 0216 315 15 15 · <span id="alan"></span></div></footer>
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbylNnt48KJxD-HBqoopEfYZjv4A06hKo3RjUclILLh9g8bDIno73dDti_PUFECC4F0utg/exec';
+const WA='902163151515';
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FIK=/fikirtepe/.test(location.hostname)||new URLSearchParams(location.search).get('bolge')==='fikirtepe';
+const B=FIK?{id:'fikirtepe',ad:'Yeni Fikirtepe Burada',alan:'yenifikirtepeburada.com'}:{id:'akasya',ad:'Akasya Burada',alan:'akasyaburada.com'};
+$('mark').innerHTML=`${esc(B.ad)}<small>RE/MAX Doğuş · Gayrimenkulüm</small>`;$('alan').textContent=B.alan;
+const Q=new URLSearchParams(location.search);
+const UTM=[Q.get('utm_source')||(Q.has('qr')?'qr':''),Q.get('utm_medium')||'',Q.get('utm_campaign')||Q.get('qr')||''].join('|').replace(/^\|+$/,'');
+if(Q.get('amac')==='satis'){$('baslik').textContent='Dairenizi kendiniz mi satıyorsunuz?';$('alt').textContent='Rakip ilanlara göre fiyat konumunuzu, yeni çıkan ve fiyatı düşen ilanları size özel sayfanızdan ücretsiz takip edin. Bizimle çalışmanız şart değil.'}
+$('yer').innerHTML=FIK?`<label class="f" data-k="mahalle"><span>Mahalle</span><select name="mahalle"><option value="">Seçin</option><option>Fikirtepe</option><option>Dumlupınar</option><option>Merdivenköy</option></select><small class="em"></small></label>
+ <label class="f" data-k="proje"><span>Site / proje adı</span><input name="proje" placeholder="ör. Transform Fikirtepe"><small class="em"></small></label>`
+ :`<label class="f" data-k="etap"><span>Akasya etabı</span><select name="etap"><option value="">Seçin</option><option>Göl</option><option>Koru</option><option>Kent</option></select><small class="em"></small></label>`;
+document.querySelector('[name=oda]').insertAdjacentHTML('beforeend',['1+1','1.5+1','2+1','2.5+1','3+1','3.5+1','4+1','4.5+1','5+1','2+0','3+2','4+2','5+2','6+1'].map(o=>`<option>${o}</option>`).join(''));
+const NIYET=[['yok','Şu anda satış düşünmüyorum'],['3ay','Önümüzdeki 3 ay içinde satabilirim'],['6ay','Önümüzdeki 6 ay içinde satabilirim'],['dusunuyor','Satmayı düşünüyorum'],['satiyor','Şu anda kendim satıyorum'],['kira','Kiraya vermek istiyorum'],['destek','Profesyonel destek almak istiyorum']];
+$('niyet').innerHTML=NIYET.map(n=>`<label><input type="radio" name="niyet" value="${n[0]}" ${Q.get('amac')==='satis'&&n[0]==='satiyor'?'checked':''}>${n[1]}</label>`).join('');
+const satisGoster=()=>{const v=(document.querySelector('[name=niyet]:checked')||{}).value;$('satisAlan').hidden=v!=='satiyor'};
+document.querySelectorAll('[name=niyet]').forEach(r=>r.addEventListener('change',satisGoster));satisGoster();
+const F=$('frm');
+F.addEventListener('submit',async e=>{e.preventDefault();const b=$('gonder');if(b.disabled)return;
+  document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));document.querySelectorAll('.em').forEach(x=>x.textContent='');$('msg').textContent='';
+  const v=n=>{const el=F.elements[n];return el?(el.type==='checkbox'?el.checked:el.value.trim()):''};
+  const d={action:'pd',islem:'fkBasvuru',bolge:B.id,etap:v('etap'),mahalle:v('mahalle'),proje:v('proje'),oda:v('oda'),m2:v('m2'),kat:v('kat'),tip:v('tip'),kullanim:v('kullanim'),
+    niyet:(F.querySelector('[name=niyet]:checked')||{}).value||'',fiyat:v('fiyat'),ilanLink:v('ilanLink'),ad:v('ad'),hitap:v('hitap'),tel:v('tel'),eposta:v('eposta'),
+    kvkk:v('kvkk'),izin:v('izin'),pazarlama:v('pazarlama'),web:v('web'),utm:UTM};
+  b.disabled=true;b.textContent='Hazırlanıyor…';let j;
+  try{j=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(r=>r.json())}catch(x){j={ok:false,hata:'Bağlantı kurulamadı, lütfen tekrar deneyin.'}}
+  b.disabled=false;b.textContent='Sayfamı oluştur';
+  if(!j.ok){$('msg').textContent=j.hata||'Gönderilemedi.';let ilk=null;Object.entries(j.alanlar||{}).forEach(([k,m])=>{const w=document.querySelector(`[data-k="${k}"]`);if(w){w.classList.add('bad');const em=w.querySelector('.em');if(em)em.textContent=m;ilk=ilk||w}});if(ilk)ilk.scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(!j.link){$('msg').textContent='Gönderilemedi.';return}
+  const waMetin=`Gayrimenkulüm kodum: ${j.kod}`;
+  $('app').innerHTML=`<div class="ok"><div class="eyebrow">Hazır</div><h2>Sayfanız oluşturuldu.</h2>
+   <p class="lead">Bölgenizdeki benzer ilanlar sayfanıza ekleniyor; ilk analiz genellikle birkaç saat içinde tamamlanır.</p>
+   <div class="g"><a class="btn" href="${esc(j.link)}">Sayfamı aç</a>
+    <a class="btn alt" href="https://wa.me/${WA}?text=${encodeURIComponent(waMetin)}" target="_blank" rel="noopener">Bağlantımı WhatsApp’tan al</a></div>
+   <p class="small" style="margin-top:14px">WhatsApp düğmesi, kendi telefonunuzdan bize şu kodu yazmanızı sağlar; numaranız böylece doğrulanır ve bağlantınızı cevap olarak gönderiz:</p>
+   <div class="kod">${esc(j.kod)}</div>
+   <p class="small">Bu bağlantı size özeldir; arama motorlarında görünmez. Kaybetmemek için yer imlerinize ekleyebilirsiniz.</p></div>`;
+  scrollTo(0,0);
+});
+}
+</script>
+</body>
+</html>

@@ -169,10 +169,10 @@ function m2Bar(a){
 
 /* ---- sayfa ---- */
 function ciz(){
-  const m=V.mulk,a=V.analiz,hit=(m.hitap||'').trim();
+  const m=V.mulk,a=V.analiz,hit=(m.hitap||'').trim(),satan=!V.basvuru||V.niyet==='satiyor';
   document.title=`${m.site||'Satış takip'} · ${BOLGE.ad}`;
-  const ozellik=[['Site / proje',m.site||m.baslik],m.etap&&m.etap!=='Akasya'?['Etap',m.etap]:null,m.oda?['Oda',m.oda]:null,m.m2?['Brüt alan',m.m2+' m²']:null,m.kat?['Kat',m.kat]:null,
-    m.fiyat&&m.m2?['m² fiyatı',tl(Math.round(m.fiyat/m.m2))]:null,['İlk tespit',tarih(m.ilkTespit)],m.takipGun!=null?['Takip süresi',m.takipGun+' gün']:null,['Son güncelleme',tarih(m.guncelleme)]].filter(Boolean);
+  const ozellik=[['Site / proje',m.site||m.baslik],V.tip&&V.tip!=='Daire'?['Tip',V.tip]:null,V.kullanim?['Kullanım',V.kullanim]:null,m.etap&&m.etap!=='Akasya'?['Etap',m.etap]:null,m.oda?['Oda',m.oda]:null,m.m2?['Brüt alan',m.m2+' m²']:null,m.kat?['Kat',m.kat]:null,
+    m.fiyat&&m.m2?['m² fiyatı',tl(Math.round(m.fiyat/m.m2))]:null,['İlk tespit',tarih(m.ilkTespit)],m.takipGun?['Takip süresi',m.takipGun+' gün']:null,['Son güncelleme',tarih(m.guncelleme)]].filter(Boolean);
   const fg=(m.fiyatGecmisi||[]).filter(x=>x.f);
   const pos=a.yeterli&&a.konum&&m.fiyat?(()=>{const lo=a.min,hi=a.max,p=v=>Math.max(0,Math.min(100,(v-lo)/((hi-lo)||1)*100));
     return `<div class="pos" aria-label="Fiyatınızın benzer ilanlar arasındaki yeri"><div class="bar"><i class="m me" style="left:${p(m.fiyat)}%"></i><span class="tag" style="left:${p(m.fiyat)}%">Siz · ${kisa(m.fiyat)}</span><i class="m" style="left:${p(a.medyan)}%"></i><span class="tag med" style="left:${p(a.medyan)}%">ortanca</span></div>
@@ -186,22 +186,26 @@ function ciz(){
   <div class="in">
    <div class="hero">
     <div class="eyebrow">Size özel satış takip çalışması</div>
-    <h1>${hit?esc(hit)+', g':'G'}ayrimenkulünüzün satış sürecine katkı sağlamak için size özel bir çalışma hazırladık.</h1>
-    <p class="lead">Gayrimenkulünüzün bölgedeki rekabet durumunu, piyasa hareketlerini ve satış sürecinizi bu sayfadan takip edebilirsiniz.</p>
+    ${satan?`<h1>${hit?esc(hit)+', g':'G'}ayrimenkulünüzün satış sürecine katkı sağlamak için size özel bir çalışma hazırladık.</h1>
+    <p class="lead">Gayrimenkulünüzün bölgedeki rekabet durumunu, piyasa hareketlerini ve satış sürecinizi bu sayfadan takip edebilirsiniz.</p>`
+    :`<h1>${hit?esc(hit)+', g':'G'}ayrimenkulünüzün bölgedeki yerini bu sayfadan takip edebilirsiniz.</h1>
+    <p class="lead">Benzer dairelerin ilan fiyatlarını, yeni çıkan ve fiyatı değişen ilanları burada sizin için topluyoruz.</p>`}
    </div>
 
    <section aria-labelledby="h-m">
     <h2 id="h-m">Gayrimenkulünüz</h2>
     <p class="sub">İlanınızdaki bilgilerden hazırlandı. Bilmediğimiz bilgiyi göstermiyoruz.</p>
-    ${m.fiyat?`<div class="price"><b class="num">${tl(m.fiyat)}</b><span>güncel ilan fiyatı</span></div>`:''}
+    ${m.fiyat?`<div class="price"><b class="num">${tl(m.fiyat)}</b><span>${satan?'güncel ilan fiyatı':'belirttiğiniz fiyat'}</span>${V.basvuru?'<button class="stop" id="fiyatAc" style="margin-left:auto">Fiyatı güncelle</button>':''}</div>`:V.basvuru?'<p><button class="stop" id="fiyatAc">Fiyat ekle</button></p>':''}
+    ${V.basvuru?`<div class="form" id="f-fiyat"><label for="yfiyat">Güncel fiyat (TL)</label><input id="yfiyat" inputmode="numeric" placeholder="ör. 17.900.000" style="width:100%;font:inherit;font-size:16px;border:1px solid #cfd6df;border-radius:10px;padding:11px 12px"><button class="btn" id="fiyatKaydet">Kaydet</button></div>`:''}
     <div class="prop">${ozellik.map(x=>`<div><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('')}</div>
     ${fg.length>=2?`<div class="card" style="margin-top:14px"><b style="font-size:15px">İlan fiyatınızın değişimi</b>${cizgi(fg.map(x=>({x:kisaT(x.t),y:x.f})),{fmt:kisa,aria:'İlan fiyatının zaman içindeki değişimi'})}</div>`:''}
    </section>
 
    <section aria-labelledby="h-r">
     <h2 id="h-r">Bölgesel rekabet analizi</h2>
-    <p class="sub">${a.filtre?esc(a.filtre)+' · ':''}veri tarihi ${a.veriTarihi?tarih(a.veriTarihi):'—'} · ${a.sayi} aktif ilan karşılaştırıldı${a.tekrar?` (aynı dairenin ${a.tekrar} tekrar ilanı birleştirildi)`:''}</p>
-    ${a.yeterli?`
+    <p class="sub" ${V.hazirlaniyor&&!a.yeterli?'hidden':''}>${a.filtre?esc(a.filtre)+' · ':''}veri tarihi ${a.veriTarihi?tarih(a.veriTarihi):'—'} · ${a.sayi} aktif ilan karşılaştırıldı${a.tekrar?` (aynı dairenin ${a.tekrar} tekrar ilanı birleştirildi)`:''}</p>
+    ${V.hazirlaniyor&&!a.yeterli?`<div class="empty">Bölgenizdeki benzer ilanlar şu anda toplanıyor. İlk analiz genellikle birkaç saat içinde bu sayfada görünür; sayfayı daha sonra yeniden açmanız yeterli.</div>`:a.yeterli?`
+     ${a.aralik?`<div class="card" style="margin-bottom:16px"><span class="mut" style="font-size:13px">Benzer ilanlara göre gösterge aralık</span><div style="font-size:24px;font-weight:700;margin:4px 0" class="num">${tl(a.aralik.alt)} – ${tl(a.aralik.ust)}</div><p class="note" style="margin:0">${esc(a.aralik.yontem)} · ${a.aralik.n} ilan. İlan fiyatlarına dayanır; gerçekleşmiş satış ya da ekspertiz değeri değildir.</p></div>`:''}
      ${pos}
      <div class="kpi" style="margin-top:18px">
       <div><span>En düşük</span><b class="num">${tl(a.min)}</b></div><div><span>Ortanca</span><b class="num">${tl(a.medyan)}</b></div><div><span>En yüksek</span><b class="num">${tl(a.max)}</b></div>
@@ -232,6 +236,9 @@ function ciz(){
     ${a.seri&&a.seri.some(x=>x.n)?`<div class="card" style="margin-top:14px"><b style="font-size:15px">Bölgede benzer ilan sayısı · son 8 hafta</b>${cizgi(a.seri.map(x=>({x:kisaT(x.t),y:x.n})),{fmt:v=>Math.round(v),sifir:true,aria:'Son 8 haftada benzer ilan sayısı',renk:'#1d4475'})}<p class="note">İlanların yayına girme ve kalkma tarihlerinden hesaplandı.</p></div>`:''}
    </section>`:''}
 
+   ${V.basvuru?`<section aria-labelledby="h-n"><h2 id="h-n">Şu anki durumunuz</h2><p class="sub">İstediğiniz zaman değiştirebilirsiniz. Size uygun bilgiyi göstermek için kullanılır.</p>
+    <select id="niyetSec" style="width:100%;font:inherit;font-size:16px;border:1px solid #cfd6df;border-radius:10px;padding:12px;background:#fff">${Object.entries(V.niyetler||{}).map(([k,v])=>`<option value="${k}" ${k===V.niyet?'selected':''}>${esc(v)}</option>`).join('')}</select>
+    <div class="msg" id="nmsg" role="status" aria-live="polite"></div></section>`:''}
    <section aria-labelledby="h-s">
     <h2 id="h-s">Size nasıl yardımcı olabiliriz?</h2>
     <p class="sub">Hiçbiri bir yükümlülük getirmez. İstediğinizi seçin, gerisini biz takip edelim.</p>
@@ -239,8 +246,12 @@ function ciz(){
     <div class="acts">
      <button class="act ${V.abone.rapor?'on':''}" data-a="rapor"><span>Haftalık piyasa raporu almak istiyorum<small>Her hafta bölgenizdeki değişimlerin özeti</small></span><span class="st">${V.abone.rapor?'Açık ✓':'Seç'}</span></button>
      <button class="act ${V.abone.rakip?'on':''}" data-a="rakip"><span>Rakip dairelerin fiyat değişikliklerini öğrenmek istiyorum<small>Benzer bir dairenin fiyatı değişince</small></span><span class="st">${V.abone.rakip?'Açık ✓':'Seç'}</span></button>
-     <button class="act" data-a="deger"><span>Dairemin güncel değerini öğrenmek istiyorum<small>Emsallere dayalı yazılı değerlendirme</small></span><span class="st">Seç</span></button>
+     <button class="act ${V.abone.deger?'on':''}" data-a="degerguncel"><span>Değer güncellemelerini almak istiyorum<small>Bölgedeki fiyatlar belirgin değişince</small></span><span class="st">${V.abone.deger?'Açık ✓':'Seç'}</span></button>
+     <button class="act" data-a="deger"><span>Profesyonel değerleme istiyorum<small>Emsallere dayalı yazılı değerlendirme</small></span><span class="st">Seç</span></button>
      <button class="act" data-a="strateji"><span>Satış stratejimi değerlendirmek istiyorum<small>Fiyat, ilan ve pazarlama üzerine kısa bir görüş</small></span><span class="st">Seç</span></button>
+     <button class="act" data-a="sat"><span>Dairemi satmak istiyorum<small>Satış sürecinizi birlikte planlayalım</small></span><span class="st">Seç</span></button>
+     <button class="act" data-a="kirala"><span>Dairemi kiraya vermek istiyorum<small>Kira değeri ve kiracı süreci</small></span><span class="st">Seç</span></button>
+     <button class="act" data-a="randevu"><span>Randevu almak istiyorum<small>Ofiste ya da dairenizde görüşelim</small></span><span class="st">Seç</span></button>
      <button class="act prim" data-a="gorusme"><span>Umut Tokkuş ile görüşmek istiyorum<small>Size uygun zamanı seçin, biz arayalım</small></span><span class="st">Seç</span></button>
      <button class="act" data-a="whatsapp"><span>WhatsApp üzerinden iletişime geçmek istiyorum<small>Bize doğrudan yazın</small></span><span class="st">Aç</span></button>
     </div>
@@ -251,6 +262,10 @@ function ciz(){
      <button class="btn" id="gorGonder">Görüşme talebini gönder</button>
     </div>
     <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="acts" style="margin-top:10px">
+     <button class="act ${V.abone.pazarlama?'on':''}" data-a="pazarlama"><span>Kampanya ve hizmet tanıtımları<small>Ayrı ve isteğe bağlı onay</small></span><span class="st">${V.abone.pazarlama?'Açık ✓':'Seç'}</span></button>
+     ${V.kod&&!V.izin?`<a class="act" href="https://wa.me/${WA}?text=${encodeURIComponent('Gayrimenkulüm kodum: '+V.kod)}" target="_blank" rel="noopener" style="text-decoration:none"><span>Bağlantımı WhatsApp’tan al<small>Kendi telefonunuzdan bize kodunuzu yazın</small></span><span class="st">Aç</span></a>`:''}
+    </div>
     <p class="izin">Bu seçeneklerden birine dokunduğunuzda, talebinizle ilgili olarak ilanınızdaki telefon numarasından WhatsApp ya da telefonla size ulaşmamıza izin vermiş olursunuz. İstediğiniz zaman aşağıdaki “Bildirim almak istemiyorum” bağlantısıyla vazgeçebilirsiniz.</p>`}
    </section>
 
@@ -281,13 +296,20 @@ function bagla(){
     if(a==='gorusme'){$('f-gor').classList.toggle('open');if($('f-gor').classList.contains('open'))$('zaman').focus();return}
     if(a==='whatsapp'){const w=window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Merhaba, satış takip sayfamdan yazıyorum.'),'_blank','noopener');gonder('whatsapp');return}
     if(b.dataset.busy)return;b.dataset.busy=1;
-    const acik=(a==='rapor'||a==='rakip')&&V.abone[a];
+    const AB={rapor:'rapor',rakip:'rakip',degerguncel:'deger',pazarlama:'pazarlama'},ak=AB[a];
+    const acik=!!ak&&V.abone[ak];
     const j=await gonder(a,acik?{kapat:true}:{});delete b.dataset.busy;if(!j.ok)return;
-    if(a==='rapor'||a==='rakip'){V.abone[a]=!acik;b.classList.toggle('on',!acik);b.querySelector('.st').textContent=acik?'Seç':'Açık ✓';mesaj(acik?'Vazgeçtiniz, bu konuda mesaj göndermeyeceğiz.':'Kaydedildi. Değişiklik olduğunda size haber vereceğiz.')}
+    if(ak){V.abone[ak]=!acik;b.classList.toggle('on',!acik);b.querySelector('.st').textContent=acik?'Seç':'Açık ✓';mesaj(acik?'Vazgeçtiniz, bu konuda mesaj göndermeyeceğiz.':'Kaydedildi. Değişiklik olduğunda size haber vereceğiz.')}
     else{b.classList.add('done');b.querySelector('.st').textContent='İletildi ✓';mesaj('Talebiniz Umut Tokkuş’a iletildi. En kısa sürede size dönüş yapacağız.')}
   }));
   const g=$('gorGonder');if(g)g.addEventListener('click',async()=>{if(g.disabled)return;g.disabled=true;const j=await gonder('gorusme',{zaman:$('zaman').value,not:$('not').value});g.disabled=false;
     if(j.ok){$('f-gor').classList.remove('open');const b=document.querySelector('[data-a="gorusme"]');b.classList.add('done');b.querySelector('.st').textContent='İletildi ✓';mesaj('Görüşme talebiniz Umut Tokkuş’a iletildi. Seçtiğiniz zamanda sizi arayacağız.')}});
+  const ns=$('niyetSec');if(ns)ns.addEventListener('change',async()=>{const j=T==='demo'?{ok:true}:await api({islem:'fkAksiyon',t:T,tip:'niyet',deger:ns.value}).catch(()=>({ok:false}));
+    const e=$('nmsg');e.textContent=j.ok?'Kaydedildi.':'Kaydedilemedi, tekrar deneyin.';e.className='msg'+(j.ok?'':' err');if(j.ok){const eski=V.niyet;V.niyet=ns.value;if((eski==='satiyor')!==(V.niyet==='satiyor'))ciz()}});
+  const fa=$('fiyatAc');if(fa)fa.addEventListener('click',()=>{$('f-fiyat').classList.toggle('open');$('yfiyat').focus()});
+  const fk=$('fiyatKaydet');if(fk)fk.addEventListener('click',async()=>{const f=Number($('yfiyat').value.replace(/\D/g,''));if(!f)return;fk.disabled=true;
+    const j=T==='demo'?{ok:true}:await api({islem:'fkFiyat',t:T,fiyat:f}).catch(()=>({ok:false,hata:'Bağlantı kurulamadı'}));fk.disabled=false;
+    if(!j.ok){alert(j.hata||'Kaydedilemedi');return}V=T==='demo'?V:await api({islem:'fkGor',t:T,onizleme:true});ciz()});
   const s=$('stop');if(s)s.addEventListener('click',async()=>{if(!confirm('Bundan sonra size hiçbir bildirim ya da mesaj göndermeyelim mi?'))return;const j=await gonder('istemiyor');if(j.ok){V.ret=true;ciz();window.scrollTo(0,document.body.scrollHeight)}});
 }
 yukle();
