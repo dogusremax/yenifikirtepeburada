@@ -201,6 +201,12 @@ function ciz(){
     ${fg.length>=2?`<div class="card" style="margin-top:14px"><b style="font-size:15px">İlan fiyatınızın değişimi</b>${cizgi(fg.map(x=>({x:kisaT(x.t),y:x.f})),{fmt:kisa,aria:'İlan fiyatının zaman içindeki değişimi'})}</div>`:''}
    </section>
 
+   ${V.tahmin&&V.tahmin.satis&&V.tahmin.satis.yeterli?(()=>{const t=V.tahmin,s=t.satis,k=t.kira;return `<section aria-labelledby="h-t">
+    <h2 id="h-t">Tahmini değer</h2><p class="sub">${esc(s.kapsam)} · ${s.n} benzer ilan · ${esc(s.guven)} güven · analiz tarihi ${tarih(s.tarih)}</p>
+    <div class="card"><span class="mut" style="font-size:13px">Tahmini değer aralığı</span><div style="font-size:26px;font-weight:700;margin:4px 0" class="num">${tl(s.alt)} – ${tl(s.ust)}</div>
+     <div class="kpi" style="margin-top:12px"><div><span>Orta nokta</span><b class="num">${tl(s.orta)}</b></div><div><span>Ortanca m² fiyatı</span><b class="num">${tl(s.m2Medyan)}</b></div>
+     ${k&&k.yeterli?`<div><span>Tahmini kira</span><b class="num">${tl(k.alt)} – ${tl(k.ust)}</b></div><div><span>Brüt kira getirisi</span><b class="num">${t.getiri!=null?'%'+String(t.getiri).replace('.',','):'—'}</b></div>`:''}</div>
+     <p class="note">${esc(t.yontem)} <b>${esc(t.uyari)}</b></p></div></section>`})():''}
    <section aria-labelledby="h-r">
     <h2 id="h-r">Bölgesel rekabet analizi</h2>
     <p class="sub" ${V.hazirlaniyor&&!a.yeterli?'hidden':''}>${a.filtre?esc(a.filtre)+' · ':''}veri tarihi ${a.veriTarihi?tarih(a.veriTarihi):'—'} · ${a.sayi} aktif ilan karşılaştırıldı${a.tekrar?` (aynı dairenin ${a.tekrar} tekrar ilanı birleştirildi)`:''}</p>
