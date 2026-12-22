@@ -160,7 +160,8 @@
   .hint{position:fixed;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(5,10,48,.78);padding:10px 16px;border-radius:12px;
     font-size:13px;font-weight:600;pointer-events:none;transition:opacity .5s}
   .hint.off{opacity:0}
-  .hlsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  /* z-index: 3D'siz çizimde (nogl) görüntü .pnlm-world içinde ve SVG'den sonra gelir; efekt onun altında kalmasın */
+  .hlsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
   /* kart etabın hemen yanında açılır (konumu her karede JS ile) */
   .card.pop{left:0;top:0;right:auto;bottom:auto;width:min(270px,calc(100vw - 24px));padding:8px 10px;border-radius:16px;
     box-shadow:0 18px 44px -12px rgba(5,10,48,.6);transform:scale(.9);transform-origin:var(--ox,0) 50%;opacity:0;pointer-events:none;
@@ -541,6 +542,27 @@
     var z=ps*Math.sin(cp)+pc*yc*Math.cos(cp);if(z<=0)return null;var t=Math.tan(hf/2);
     return [W/2-W/t*ys*pc/z/2,H/2-W/t*(ps*Math.cos(cp)-pc*yc*Math.sin(cp))/z/2];
   }
+  function shapes(){return DZ&&DZ.sc[cur].shapes||[];}
+  function daire(yaw,pitch){var o=[],R=2.4,c=Math.cos(pitch*Math.PI/180);
+    for(var i=0;i<36;i++){var a=i*Math.PI/18;o.push([yaw+R*Math.cos(a)/c,pitch+R*Math.sin(a)]);}return o;}
+  // yalnız numaraya değil, etabın binalarına dokununca da etabı seç (sürükleme sayılmaz)
+  (function(){
+    var pano=$('pano'),dn=null;
+    function etapAt(x,y){var best=0,ba=1e18;
+      shapes().forEach(function(sh){var n=+sh.etap;if(!E[n]||gizle(n))return;
+        var P=sh.p.map(function(q){return proj(q[0],q[1]);});if(P.some(function(q){return !q;}))return;
+        var ic=false,A=0;for(var i=0,j=P.length-1;i<P.length;j=i++){var a=P[i],b=P[j];A+=b[0]*a[1]-a[0]*b[1];
+          if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])ic=!ic;}
+        A=Math.abs(A);if(ic&&A<ba){ba=A;best=n;}});   // üst üste gelirse küçük olan
+      return best;}
+    function yer(n){var o=null;DZ.sc[cur].pins.forEach(function(q){if(+q[2]===n)o=[q[0],q[1]];});if(o)return o;
+      var p=shapes().filter(function(sh){return +sh.etap===n;})[0].p,a=0,b=0;p.forEach(function(q){a+=q[0];b+=q[1];});return [a/p.length,b/p.length];}
+    pano.addEventListener('pointerdown',function(e){dn=e.isPrimary&&!e.button&&!e.target.closest('.pnlm-hotspot-base')?[e.clientX,e.clientY,Date.now()]:null;},true);
+    addEventListener('pointercancel',function(){dn=null;},true);
+    addEventListener('pointerup',function(e){var d=dn;if(!e.isPrimary)return;dn=null;
+      if(!d||Date.now()-d[2]>600||Math.hypot(e.clientX-d[0],e.clientY-d[1])>8||document.body.classList.contains('nopin'))return;
+      var n=etapAt(e.clientX,e.clientY);if(!n||n===sel)return;var q=yer(n);open(n,q[0],q[1]);},true);
+  })();
   // seçilen etabın blokları parlasın
   // efekt: ?fx=1 spot (çevre kararır, çizgi kendini çizer), 2 tarama (ışık bandı yukarı süzülür), 3 yükselen (renk alttan dolar, kenarda akan ışık)
   var FX=+((location.search.match(/[?&]fx=(\d)/)||[])[1])||3,T0=0,KEY='',NS='http://www.w3.org/2000/svg',EL=null;
@@ -568,12 +590,15 @@
     if(!card.classList.contains('on')){LOOP=false;return;}
     var cam=v.getYaw().toFixed(3)+'/'+v.getPitch().toFixed(3)+'/'+v.getHfov().toFixed(3)+'/'+innerWidth+'/'+innerHeight+'/'+HL+'/'+cur+'/'+(DZ?1:0)+'/'+card.offsetHeight,
       live=(performance.now()-T0)/1000<TMAX+.1;
-    if(!live&&cam===CAM&&(!HL||!DZ||svg&&svg.isConnected)){requestAnimationFrame(loop);return;}
+    if(!live&&cam===CAM&&(!HL||svg&&svg.isConnected)){requestAnimationFrame(loop);return;}
     CAM=cam;
-    if(HL&&DZ){
+    if(HL){
       if(!svg||!svg.isConnected){var rc=document.querySelector('#pano .pnlm-render-container');if(rc){svg=mk('svg',{'class':'hlsvg'});rc.insertBefore(svg,rc.querySelector('canvas').nextSibling);KEY='';}}
       if(svg){var c=E[HL]?ST[E[HL].st][1]:'#FB5160',PS=[];
-        (DZ.sc[cur].shapes||[]).forEach(function(sh){if(+sh.etap!==HL)return;var P=sh.p.map(function(q){return proj(q[0],q[1]);});if(!P.some(function(q){return !q;}))PS.push(P);});
+        var SH=shapes().filter(function(sh){return +sh.etap===HL;});
+        // bu bakış noktasında sınırı çizilmemiş etap: numaranın çevresini daire ile vurgula
+        if(!SH.length&&SELYP)SH=[{p:daire(SELYP[0],SELYP[1])}];
+        SH.forEach(function(sh){var P=sh.p.map(function(q){return proj(q[0],q[1]);});if(!P.some(function(q){return !q;}))PS.push(P);});
         var k=HL+'/'+cur+'/'+PS.length;if(k!==KEY){KEY=k;hlBuild(PS.length,c);}
         var t=Math.min(TMAX,(performance.now()-T0)/1000),e=Math.min(1,t/.9),ez=1-Math.pow(1-e,3),y0=1e9,y1=-1e9,pu=.5+.5*Math.sin(t*3);
         PS.forEach(function(P,i){var s=P.map(function(q){if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1];return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' ');
