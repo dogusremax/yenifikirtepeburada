@@ -107,8 +107,8 @@ body{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(
 @media (max-height:700px){#stage{width:min(72vw,38vh,520px);margin-top:30px}#suspense{height:24px;margin-top:6px}#rights{margin-top:8px}h1{margin:2px 0 6px}}
 </style></head><body>
 <div id="santa"><video id="santaV" src="santa.mp4" poster="santa.jpg" playsinline webkit-playsinline preload="auto"></video><button id="santaSes" type="button">🔊 Sesi kapat</button><button id="santaGec" type="button">Geç ›</button><div id="santaAlt" aria-live="polite"></div><button id="santaGo" type="button">Hemen tıkla →</button></div>
-<script>/* Reels'ten gelen (?r=1) videoyu zaten izledi: Noel Baba atlanır, doğrudan çark açılır */
-if(new URLSearchParams(location.search).get('r')==='1')document.getElementById('santa').remove();</script>
+<script>/* Reels'ten (?r=1) ya da hikâyeden (?r=2) gelen videoyu zaten izledi: Noel Baba atlanır, doğrudan çark açılır */
+if(/^[12]$/.test(new URLSearchParams(location.search).get('r')||''))document.getElementById('santa').remove();</script>
 
 <button id="snd" aria-label="Sesi aç/kapat" style="position:fixed;top:10px;right:10px;z-index:40;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px">🔊</button>
 <h1>Meslek <span>Çarkıfelek</span></h1>
@@ -131,6 +131,18 @@ if(new URLSearchParams(location.search).get('r')==='1')document.getElementById('
  <div id="chips"></div>
 </details>
 <div id="end"><div class="box"><div class="ust">RE/MAX DOĞUŞ</div><div class="bos"></div><div class="on1">Aklın yolu bir.</div><div class="t">Sıra<br>sende.</div><p>12 soru. 3 dakika.</p><div class="bos"></div><a href="#" id="endgo">Gerçeğini öğren <span>→</span></a><div class="alt"><a href="tel:+902163151515">Ya da arayın: 0216 315 15 15</a></div></div></div>
+<script>
+/* Anonim sayaç (Umut 23.12): ziyaret başına rastgele numara, yalnız bu sekmede durur; ad, telefon, IP kaydedilmez. Özet: /cark/takip.html */
+var CARK_SAY=(function(){
+ var API='https://script.google.com/macros/s/AKfycbylNnt48KJxD-HBqoopEfYZjv4A06hKo3RjUclILLh9g8bDIno73dDti_PUFECC4F0utg/exec';
+ var r=new URLSearchParams(location.search).get('r'),kay=r==='1'?{s:'instagram',m:'reels',c:'cark-reels'}:r==='2'?{s:'instagram',m:'hikaye',c:'cark-hikaye'}:{s:'',m:'',c:'cark'},z='';
+ try{z=sessionStorage.getItem('cark_z')||''}catch(e){}
+ if(!/^[a-z0-9]{16}$/.test(z)){var a=new Uint8Array(16),h='abcdefghijklmnopqrstuvwxyz0123456789';(window.crypto||window.msCrypto).getRandomValues(a);z='';for(var i=0;i<16;i++)z+=h[a[i]%36];try{sessionStorage.setItem('cark_z',z)}catch(e){}}
+ try{localStorage.setItem('dna_kaynak',JSON.stringify(kay))}catch(e){} // testin kendi sayaçları da aynı etiketle düşsün
+ return function(o,d){try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'dna.olaylar',ziyaretci:z,oturum:'',kaynak:kay,olaylar:[{o:o,d:d||''}]}),keepalive:true,credentials:'omit'}).catch(function(){})}catch(e){}}
+})();
+CARK_SAY('cark_ac');
+</script>
 <script type="text/plain" id="dnaSrc"><!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -1812,7 +1824,7 @@ function dnaSes(f){ // DNA testi içinde müzik sürer, ekran ve tıklamalara ya
   }catch(x){}}).observe(ekr,{childList:true});
 }
 function openDna(){const f=document.getElementById('dnaFrame');if(!f.srcdoc){f.onload=()=>dnaSes(f);f.srcdoc=document.getElementById('dnaSrc').textContent.replace(/<\\\/script>/g,'<'+'/script>')}document.getElementById('dnaWrap').classList.add('on');try{YZS.ac();YZS.muzik('lobi')}catch(e){}}
-document.getElementById('endgo').onclick=e=>{e.preventDefault();openDna()};
+document.getElementById('endgo').onclick=e=>{e.preventDefault();try{CARK_SAY('cark_test')}catch(x){}openDna()};
 document.getElementById('dnaBack').onclick=()=>document.getElementById('dnaWrap').classList.remove('on');
 document.getElementById('mid').onclick=()=>spin();
 document.getElementById('fog').onclick=()=>{document.getElementById('fog').classList.add('off');try{audio();ac.resume();bell(784,ac.currentTime,.15)}catch(e){}try{YZS.ac();YZS.muzik('lobi')}catch(e){}};
@@ -1838,7 +1850,7 @@ function spin(){
  if(rights<=0||spinning)return;document.getElementById('mid').classList.remove('on');const fg=document.getElementById('fog');if(!fg.classList.contains('off')){fg.click();return}
  const a=active(),n=a.length;if(n<2)return;
  try{audio();ac.resume()}catch(e){}
- hold=false;rights--;spinning=true;showRights();res.className='';res.innerHTML='';
+ hold=false;rights--;spinning=true;showRights();try{CARK_SAY('cark_cevir',String(3-rights))}catch(e){}res.className='';res.innerHTML='';
  const step=2*Math.PI/n,ti0=a.indexOf(TARGET),ti=ti0>=0?ti0:Math.floor(Math.random()*n),start=rot;
  let fin=-ti*step;while(start-fin<2*Math.PI*7)fin-=2*Math.PI;
  const P=4.1,DM=4800,D0=1.6,TT=ZIL,dF=-.12-Math.random()*.16; // TT: yavaşlama fazının süresi = sonuç zilinin süresi

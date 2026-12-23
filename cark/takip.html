@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Çark Takip | RE/MAX Doğuş</title><meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{min-height:100vh;background:#050A30;color:#fff;font:400 16px/1.45 Archivo,system-ui,sans-serif;padding:max(26px,env(safe-area-inset-top)) 20px 40px}
+main{max-width:520px;margin:0 auto}
+.ust{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#A9B0D0}
+h1{font:400 34px/1.05 'Archivo Black',Archivo,sans-serif;letter-spacing:-.02em;margin:18px 0 22px}
+form{display:flex;gap:10px}
+input{flex:1;min-width:0;height:56px;border-radius:28px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font:500 18px Archivo,sans-serif;padding:0 22px}
+button{height:56px;border:0;border-radius:28px;background:#fff;color:#050A30;font:600 16px Archivo,sans-serif;padding:0 26px;cursor:pointer}
+:focus-visible{outline:2px solid #FB5160;outline-offset:3px}
+.hata{color:#FF9AA5;margin-top:14px;min-height:22px}
+.sec{display:flex;gap:8px;margin-bottom:22px}.sec button{height:42px;padding:0 18px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);font-weight:500;font-size:15px}
+.sec button[aria-pressed=true]{background:#fff;color:#050A30;border-color:#fff}
+.ana{font:400 clamp(84px,27vw,120px)/.9 'Archivo Black',Archivo,sans-serif;letter-spacing:-.04em}
+.ana+p{color:#C7CCE4;margin:10px 0 28px}
+.st{padding:14px 0;border-top:1px solid rgba(255,255,255,.14)}
+.st div:first-child{display:flex;justify-content:space-between;gap:12px}.st b{font-weight:600;font-variant-numeric:tabular-nums}.st i{font-style:normal;color:#A9B0D0;font-size:14px;margin-left:8px;font-weight:400}
+.cb{height:4px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}.cb span{display:block;height:100%;background:#DC1C2E;border-radius:2px}
+h2{font:600 15px Archivo,sans-serif;color:#C7CCE4;margin:34px 0 4px}
+.not{font-size:13px;color:#A9B0D0;margin-top:26px}
+</style></head><body><main>
+<div class="ust"><span>RE/MAX Doğuş</span><span id="saat"></span></div>
+<h1>Meslek Çarkı</h1>
+<section id="gir"><form id="f"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Broker PIN" aria-label="Broker PIN"><button>Aç</button></form><p class="hata" id="hata" role="alert"></p></section>
+<section id="veri" hidden>
+<div class="sec"><button type="button" data-d="bugun" aria-pressed="true">Bugün</button><button type="button" data-d="toplam" aria-pressed="false">Toplam</button></div>
+<div class="ana" id="acan">0</div><p>kişi linki açtı</p>
+<div id="huni"></div>
+<h2>Nereden geldiler (toplam)</h2><div id="kay"></div>
+<p class="not">Sayım 23 Aralık 2026 akşamüstü başladı, öncesi yok. Aynı kişi sayfayı kapatıp yeniden açarsa bir daha sayılır. Sayfa açıkken dakikada bir yenilenir.</p>
+</section></main>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbylNnt48KJxD-HBqoopEfYZjv4A06hKo3RjUclILLh9g8bDIno73dDti_PUFECC4F0utg/exec',$=function(i){return document.getElementById(i)},pin='',v=null,donem='bugun',zam=null;
+var cihaz='';try{cihaz=localStorage.getItem('cark_cihaz')||'';if(!cihaz){cihaz='ct'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('cark_cihaz',cihaz)}}catch(e){}
+function satir(ad,n,ust){var o=ust?Math.min(100,Math.round(n/ust*100)):0;return '<div class="st"><div><span>'+ad+'</span><b>'+(n==null?'?':n)+(ust&&n!=null?'<i>%'+o+'</i>':'')+'</b></div><div class="cb"><span style="width:'+o+'%"></span></div></div>'}
+function ciz(){var x=v[donem],k=v.kaynak;$('saat').textContent='Son bakış '+v.saat;$('acan').textContent=x.acan;
+ $('huni').innerHTML=satir('Çarkı çevirdi',x.ceviren,x.acan)+satir('3 hakkını da kullandı',x.uc_hak,x.acan)+satir('Teste başladı',x.test,x.acan)+satir('Testi bitirdi',x.test_bitiren,x.acan)+satir('Kariyer sayfasına geçti',x.kariyer,x.acan)+satir('Başvuru yaptı',x.basvuru,x.acan);
+ var t=v.toplam.acan;$('kay').innerHTML=satir('Reels linki (r=1)',k.reels.acan,t)+satir('Hikâye linki (r=2)',k.hikaye.acan,t)+satir('Diğer',k.diger.acan,t)}
+function getir(ilk){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'dna.carkOzet',pin:pin,cihaz:cihaz}),credentials:'omit'}).then(function(r){return r.json()}).then(function(j){
+ if(!j.success){if(ilk){$('hata').textContent=j.error||'Açılamadı'}return}
+ v=j;$('gir').hidden=true;$('veri').hidden=false;ciz();if(!zam)zam=setInterval(function(){if(!document.hidden)getir()},60000)}).catch(function(){if(ilk)$('hata').textContent='Bağlantı kurulamadı, tekrar deneyin.'})}
+$('f').onsubmit=function(e){e.preventDefault();pin=$('pin').value.trim();if(!pin)return;$('hata').textContent='Açılıyor…';getir(true)};
+document.querySelectorAll('.sec button').forEach(function(b){b.onclick=function(){donem=b.dataset.d;document.querySelectorAll('.sec button').forEach(function(q){q.setAttribute('aria-pressed',q===b)});ciz()}});
+})();
+</script></body></html>
