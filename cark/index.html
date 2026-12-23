@@ -85,7 +85,7 @@ summary{font-weight:700;cursor:pointer}
 #santaGo.on{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1);animation:santaNab 1.1s .5s infinite}
 @keyframes santaNab{0%,100%{box-shadow:0 8px 0 #5c0711,0 16px 30px rgba(0,0,0,.55),0 0 0 4px rgba(255,255,255,.85)}50%{box-shadow:0 8px 0 #5c0711,0 16px 30px rgba(0,0,0,.55),0 0 0 14px rgba(255,255,255,0)}}
 /* Sade butonlar (23 Ara 2026) */
-#spin{margin-top:60px;font:500 16px/1.25 Archivo,sans-serif;letter-spacing:.01em;color:#050A30;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:18px 30px;border-radius:60px;text-transform:none}
+#spin{margin-top:clamp(26px,6.5vh,60px);font:500 16px/1.25 Archivo,sans-serif;letter-spacing:.01em;color:#050A30;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:18px 30px;border-radius:60px;text-transform:none}
 #spin:active:not(:disabled){transform:scale(.98);box-shadow:0 6px 18px rgba(0,0,0,.3)}
 #fog .tap,#mid .tap{font:500 14px Archivo,sans-serif;letter-spacing:.08em;border:1px solid rgba(255,255,255,.7);background:transparent;padding:11px 24px}
 #mid .tap{background:#fff;color:#050A30;border-color:#fff}
@@ -99,7 +99,12 @@ summary{font-weight:700;cursor:pointer}
 #mid .k{font:400 clamp(30px,9.5vw,46px)/1.02 'Archivo Black',sans-serif;color:#fff;letter-spacing:-.01em;margin:8px 0 6px;text-shadow:none}
 #mid .o{font:300 16px Archivo,sans-serif;opacity:.7}
 #mid .n{display:none}
-#mid .tap{margin-top:20px;animation:none}
+#mid .tap{margin-top:20px;animation:none;white-space:nowrap}
+/* Ekrana sığma (23 Ara 2026): sonuç zaten çarkın ortasında görünüyor, alttaki tekrarı gizle */
+#result{display:none!important}
+html,body{overflow-x:hidden}
+body{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}
+@media (max-height:700px){#stage{width:min(72vw,38vh,520px);margin-top:30px}#suspense{height:24px;margin-top:6px}#rights{margin-top:8px}h1{margin:2px 0 6px}}
 </style></head><body>
 <div id="santa"><video id="santaV" src="santa.mp4" poster="santa.jpg" playsinline webkit-playsinline preload="auto"></video><button id="santaSes" type="button">🔊 Sesi kapat</button><button id="santaGec" type="button">Geç ›</button><div id="santaAlt" aria-live="polite"></div><button id="santaGo" type="button">Hemen tıkla →</button></div>
 <script>/* Reels'ten gelen (?r=1) videoyu zaten izledi: Noel Baba atlanır, doğrudan çark açılır */
@@ -357,7 +362,7 @@ select.girdi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 }
 
 /* Sade tema (23 Ara 2026): çarkla aynı lacivert-kırmızı dil, az yazı */
-:root{--siyah:#050A30;--yuzey:#0B1445;--yuzey-2:#111C55;--pembe:#FB5160;--mercan:#DC1C2E;--amber:#FF8A95;--mor:#2F50ED;--neon:linear-gradient(90deg,#DC1C2E,#FB5160);--metin:#E4E6F2;--soluk:#9EA4C4}
+:root{--siyah:#050A30;--yuzey:#0B1445;--yuzey-2:#111C55;--pembe:#FB5160;--mercan:#DC1C2E;--amber:#FF8A95;--mor:#2F50ED;--neon:linear-gradient(90deg,#DC1C2E,#FB5160);--metin:#E4E6F2;--soluk:#9EA4C4;--basari:#FFFFFF}
 .zemin{background:#050A30}
 .zemin .l2{background:radial-gradient(closest-side,rgba(220,28,46,.55),transparent 70%);opacity:.6}
 .zemin .l3{background:radial-gradient(closest-side,rgba(47,80,237,.5),transparent 70%)}
@@ -381,6 +386,7 @@ select.girdi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 .sade-tel{display:block;text-align:center;font-size:13px;opacity:.55;margin-top:14px;color:#fff;text-decoration:none}
 .detay[hidden]{display:none!important}
 .alt-bilgi{font-size:11.5px;opacity:.6}
+@media (max-height:700px){.soru-metni{font-size:clamp(24px,7vw,30px);margin:18px 0 16px}.secenek{min-height:52px;padding:12px 18px;font-size:15.5px}.secenekler{gap:8px}.sade-dev{font-size:clamp(44px,13vw,60px)}}
 .sade-linkler{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;font-size:15px;opacity:.75}.sade-linkler button{background:none;border:0;color:#fff;padding:8px 4px;font-weight:400}.sade-linkler span{opacity:.5}
 </style>
 </head>
@@ -1779,7 +1785,7 @@ function loseSound(){try{const t=ac.currentTime;[[392,0],[349,.28],[311,.56],[24
 const cf=document.createElement('canvas');cf.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20';document.body.appendChild(cf);
 const cc=cf.getContext('2d');let parts=[];
 function confetti(){cf.width=innerWidth*devicePixelRatio;cf.height=innerHeight*devicePixelRatio;const W=cf.width,H=cf.height;
- const cols=['#DC1C2E','#FB5160','#fff','#ffd24a','#5CF2A0','#6a7bff'];
+ const cols=['#DC1C2E','#FB5160','#fff','#ffd24a','#ffb3bb','#6a7bff'];
  for(let i=0;i<150;i++){const side=i%2;parts.push({x:side?W:0,y:H*.75,vx:(side?-1:1)*(6+Math.random()*12)*devicePixelRatio,vy:-(14+Math.random()*16)*devicePixelRatio,w:(6+Math.random()*7)*devicePixelRatio,h:(4+Math.random()*5)*devicePixelRatio,r:Math.random()*6,vr:(Math.random()-.5)*.5,c:cols[i%cols.length]})}
  (function f(){cc.clearRect(0,0,cf.width,cf.height);parts.forEach(p=>{p.vy+=.55*devicePixelRatio;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cc.save();cc.translate(p.x,p.y);cc.rotate(p.r);cc.fillStyle=p.c;cc.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2))+1);cc.restore()});
   parts=parts.filter(p=>p.y<cf.height+40);if(parts.length)requestAnimationFrame(f);else cc.clearRect(0,0,cf.width,cf.height)})()}
@@ -1869,7 +1875,7 @@ function finish(job){
  spinning=false;hold=true;showRights();
  
  res.className='yes pop';
-  if(rights>0){const m=document.getElementById('mid');document.getElementById('midj').textContent=job;const n=4-rights;document.getElementById('midn').textContent='Şimdi '+n+'. hakkın için bas';document.getElementById('midt').textContent='Tekrar çevir  '+n+'/3';m.classList.add('on')}
+  if(rights>0){const m=document.getElementById('mid');document.getElementById('midj').textContent=job;const n=4-rights;document.getElementById('midn').textContent='Şimdi '+n+'. hakkın için bas';document.getElementById('midt').textContent='Tekrar çevir';m.classList.add('on')}
  res.innerHTML=`<small style="display:block;font-size:15px;opacity:.75;margin-bottom:4px">2027'de</small><b>${esc(job)}</b> olmalısın!`;
  if(rights<=0)setTimeout(()=>{document.getElementById('end').classList.add('on');try{YZS.efekt('final')}catch(e){}},900);
 }
