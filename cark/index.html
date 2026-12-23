@@ -93,6 +93,13 @@ summary{font-weight:700;cursor:pointer}
 #santaGo.on{animation:santaNab2 1.6s .5s infinite}
 @keyframes santaNab2{0%{box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 0 rgba(255,255,255,.65)}70%,100%{box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 16px rgba(255,255,255,0)}}
 #santaSes,#santaGec{font-family:Archivo,sans-serif;font-weight:400}
+/* Sade sonuç perdesi (23 Ara 2026) */
+#mid{background:radial-gradient(circle,rgba(5,10,48,.9),rgba(5,10,48,.72))}
+#mid .y{font:300 16px Archivo,sans-serif;opacity:.7}
+#mid .k{font:400 clamp(30px,9.5vw,46px)/1.02 'Archivo Black',sans-serif;color:#fff;letter-spacing:-.01em;margin:8px 0 6px;text-shadow:none}
+#mid .o{font:300 16px Archivo,sans-serif;opacity:.7}
+#mid .n{display:none}
+#mid .tap{margin-top:20px;animation:none}
 </style></head><body>
 <div id="santa"><video id="santaV" src="santa.mp4" poster="santa.jpg" playsinline webkit-playsinline preload="auto"></video><button id="santaSes" type="button">🔊 Sesi kapat</button><button id="santaGec" type="button">Geç ›</button><div id="santaAlt" aria-live="polite"></div><button id="santaGo" type="button">Hemen tıkla →</button></div>
 
@@ -102,7 +109,7 @@ summary{font-weight:700;cursor:pointer}
  <div id="lights"></div>
  <div id="wheelWrap"><canvas id="c" width="1040" height="1040"></canvas></div>
  <div id="hub"><b></b></div>
- <div id="mid"><div class="in"><div class="y">2027'de</div><div class="k" id="midj"></div><div class="o">olmalısın!</div><div class="n" id="midn"></div><div class="tap" id="midt"></div></div></div>
+ <div id="mid"><div class="in"><div class="y">2027'de</div><div class="k" id="midj"></div><div class="o">olmalısın.</div><div class="n" id="midn"></div><div class="tap" id="midt"></div></div></div>
  <div id="fog"><div class="in"><div class="k">3 hakkınız var</div><div class="m">Basın ve <b>2027'deki</b> mesleğinizi görün</div><div class="tap">DOKUNUN</div></div></div>
  <div id="flare"></div>
  <svg id="pointer" viewBox="0 0 38 54"><path d="M19 54 L2 18 A19 19 0 1 1 36 18 Z" fill="#fff" stroke="#050A30" stroke-width="2"/><circle cx="19" cy="17" r="6" fill="#DC1C2E"/></svg>
@@ -116,7 +123,7 @@ summary{font-weight:700;cursor:pointer}
  <div class="add"><input id="newJob" placeholder="Kendi mesleğinizi ekleyin" maxlength="24"><button id="addBtn">Ekle</button></div>
  <div id="chips"></div>
 </details>
-<div id="end"><div class="box"><div class="ust">RE/MAX DOĞUŞ</div><div class="bos"></div><div class="on1">Aklın yolu bir.</div><div class="t">Sıra<br>sende.</div><p>12 soru. 3 dakika.</p><div class="bos"></div><a href="#" id="endgo">DNA'nı keşfet <span>→</span></a><div class="alt"><a href="tel:+902163151515">Ya da arayın: 0216 315 15 15</a></div></div></div>
+<div id="end"><div class="box"><div class="ust">RE/MAX DOĞUŞ</div><div class="bos"></div><div class="on1">Aklın yolu bir.</div><div class="t">Sıra<br>sende.</div><p>12 soru. 3 dakika.</p><div class="bos"></div><a href="#" id="endgo">Gerçeğini öğren <span>→</span></a><div class="alt"><a href="tel:+902163151515">Ya da arayın: 0216 315 15 15</a></div></div></div>
 <script type="text/plain" id="dnaSrc"><!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -372,6 +379,7 @@ select.girdi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 .sade-tel{display:block;text-align:center;font-size:13px;opacity:.55;margin-top:14px;color:#fff;text-decoration:none}
 .detay[hidden]{display:none!important}
 .alt-bilgi{font-size:11.5px;opacity:.6}
+.sade-linkler{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;font-size:15px;opacity:.75}.sade-linkler button{background:none;border:0;color:#fff;padding:8px 4px;font-weight:400}.sade-linkler span{opacity:.5}
 </style>
 </head>
 <body>
@@ -1133,9 +1141,9 @@ if (typeof module !== "undefined" && module.exports) module.exports = KariyerDNA
     var html = '<div class="bosluk" style="flex:.6"></div>' +
       '<p class="sade-k" style="margin:0 0 6px">' + (s.dengeli ? "Dengeli bir DNA" : "Senin DNA\'n") + '</p>' +
       '<h1 class="sade-dev">' + e(dengeliBaslik) + '</h1>' +
-      '<p class="sade-k">' + e(b.kisaAciklama) + '</p><p class="sade-yuzde">%' + s.yuzde[s.birincil] + ' eşleşme</p>' +
-      '<div class="bosluk"></div><div class="btn-grup" style="margin-top:28px"><button class="btn btn-kirmizi ok-yok" id="paylas">Sonucumu paylaş <span>↗</span></button>' +
-      '<button class="btn btn-ana" id="devam">Devam et</button><button class="btn btn-ikincil" id="detayAc">Detayları gör</button></div>' +
+      '<p class="sade-k">' + e(b.kisaAciklama) + '</p>' +
+      '<div class="bosluk"></div><button class="btn btn-ana" id="devam" style="margin-top:28px">Sonraki adım</button>' +
+      '<div class="sade-linkler"><button id="paylas">Paylaş</button><span>·</span><button id="detayAc">Detaylar</button></div>' +
       '<div class="detay" id="detay" hidden><section class="sonuc-ana" style="margin-top:26px">' +
       '<p class="etiket" style="margin-top:18px">Güçlü üç özelliğin</p><div class="cipler" style="margin-top:10px">' + met.ucOzellik.map(function (x) { return '<span class="cip">' + e(x) + '</span>'; }).join("") + '</div>' +
       '<p class="aciklama">' + e(b.aciklama) + '</p>' +
@@ -1156,11 +1164,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = KariyerDNA
       '<p class="uyari" style="margin-top:16px">' + e(met.uyari) + '</p>' +
       '<button class="btn btn-metin" id="yeniden" style="margin-top:6px">Testi yeniden çöz</button></div>';
     ciz(html, { geri: false }, function () {
-      $("#detayAc").onclick = function () { var d = $("#detay"); d.hidden = !d.hidden; this.textContent = d.hidden ? "Detayları gör" : "Detayları gizle"; if (!d.hidden) { olay("detay_ac"); d.scrollIntoView({ behavior: "smooth", block: "start" }); requestAnimationFrame(function () { ekranEl.querySelectorAll("[data-w]").forEach(function (i) { i.style.width = i.getAttribute("data-w") + "%"; }); }); } };
+      $("#detayAc").onclick = function () { var d = $("#detay"); d.hidden = !d.hidden; this.textContent = d.hidden ? "Detaylar" : "Gizle"; if (!d.hidden) { olay("detay_ac"); d.scrollIntoView({ behavior: "smooth", block: "start" }); requestAnimationFrame(function () { ekranEl.querySelectorAll("[data-w]").forEach(function (i) { i.style.width = i.getAttribute("data-w") + "%"; }); }); } };
       requestAnimationFrame(function () { ekranEl.querySelectorAll("[data-w]").forEach(function (i) { i.style.width = i.getAttribute("data-w") + "%"; }); });
       $("#paylas").onclick = $("#paylas2").onclick = function () { kartAc("paylas"); };
       $("#kaydet").onclick = function () { kartAc("kaydet"); };
-      $("#devam").onclick = function () { git("marka"); };
+      $("#devam").onclick = function () { olay("kariyer_git", s.birincil.toLowerCase()); var u = "https://yenifikirtepeburada.com/kariyer.html?utm_source=cark&utm_medium=dna&dna=" + encodeURIComponent(s.birincil.toLowerCase()); try { window.top.location.href = u; } catch (_) { location.href = u; } };
       $("#yeniden").onclick = function () { durum = yeniDurum(); kaydet(); olay("yeniden_coz"); git("alan"); };
     });
     olay("sonuc_gor", s.birincil.toLowerCase());
@@ -1859,7 +1867,7 @@ function finish(job){
  spinning=false;hold=true;showRights();
  
  res.className='yes pop';
-  if(rights>0){const m=document.getElementById('mid');document.getElementById('midj').textContent=job;const n=4-rights;document.getElementById('midn').textContent='Şimdi '+n+'. hakkın için bas';document.getElementById('midt').textContent=n+'. HAKKI KULLAN';m.classList.add('on')}
+  if(rights>0){const m=document.getElementById('mid');document.getElementById('midj').textContent=job;const n=4-rights;document.getElementById('midn').textContent='Şimdi '+n+'. hakkın için bas';document.getElementById('midt').textContent='Tekrar çevir  '+n+'/3';m.classList.add('on')}
  res.innerHTML=`<small style="display:block;font-size:15px;opacity:.75;margin-bottom:4px">2027'de</small><b>${esc(job)}</b> olmalısın!`;
  if(rights<=0)setTimeout(()=>{document.getElementById('end').classList.add('on');try{YZS.efekt('final')}catch(e){}},900);
 }
