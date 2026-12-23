@@ -379,6 +379,7 @@ select.girdi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 .sade-tel{display:block;text-align:center;font-size:13px;opacity:.55;margin-top:14px;color:#fff;text-decoration:none}
 .detay[hidden]{display:none!important}
 .alt-bilgi{font-size:11.5px;opacity:.6}
+.sade-linkler{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;font-size:15px;opacity:.75}.sade-linkler button{background:none;border:0;color:#fff;padding:8px 4px;font-weight:400}.sade-linkler span{opacity:.5}
 </style>
 </head>
 <body>
@@ -1140,9 +1141,9 @@ if (typeof module !== "undefined" && module.exports) module.exports = KariyerDNA
     var html = '<div class="bosluk" style="flex:.6"></div>' +
       '<p class="sade-k" style="margin:0 0 6px">' + (s.dengeli ? "Dengeli bir DNA" : "Senin DNA\'n") + '</p>' +
       '<h1 class="sade-dev">' + e(dengeliBaslik) + '</h1>' +
-      '<p class="sade-k">' + e(b.kisaAciklama) + '</p><p class="sade-yuzde">%' + s.yuzde[s.birincil] + ' eşleşme</p>' +
-      '<div class="bosluk"></div><div class="btn-grup" style="margin-top:28px"><button class="btn btn-kirmizi ok-yok" id="paylas">Sonucumu paylaş <span>↗</span></button>' +
-      '<button class="btn btn-ana" id="devam">Devam et</button><button class="btn btn-ikincil" id="detayAc">Detayları gör</button></div>' +
+      '<p class="sade-k">' + e(b.kisaAciklama) + '</p>' +
+      '<div class="bosluk"></div><button class="btn btn-ana" id="devam" style="margin-top:28px">Sonraki adım</button>' +
+      '<div class="sade-linkler"><button id="paylas">Paylaş</button><span>·</span><button id="detayAc">Detaylar</button></div>' +
       '<div class="detay" id="detay" hidden><section class="sonuc-ana" style="margin-top:26px">' +
       '<p class="etiket" style="margin-top:18px">Güçlü üç özelliğin</p><div class="cipler" style="margin-top:10px">' + met.ucOzellik.map(function (x) { return '<span class="cip">' + e(x) + '</span>'; }).join("") + '</div>' +
       '<p class="aciklama">' + e(b.aciklama) + '</p>' +
@@ -1163,7 +1164,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = KariyerDNA
       '<p class="uyari" style="margin-top:16px">' + e(met.uyari) + '</p>' +
       '<button class="btn btn-metin" id="yeniden" style="margin-top:6px">Testi yeniden çöz</button></div>';
     ciz(html, { geri: false }, function () {
-      $("#detayAc").onclick = function () { var d = $("#detay"); d.hidden = !d.hidden; this.textContent = d.hidden ? "Detayları gör" : "Detayları gizle"; if (!d.hidden) { olay("detay_ac"); d.scrollIntoView({ behavior: "smooth", block: "start" }); requestAnimationFrame(function () { ekranEl.querySelectorAll("[data-w]").forEach(function (i) { i.style.width = i.getAttribute("data-w") + "%"; }); }); } };
+      $("#detayAc").onclick = function () { var d = $("#detay"); d.hidden = !d.hidden; this.textContent = d.hidden ? "Detaylar" : "Gizle"; if (!d.hidden) { olay("detay_ac"); d.scrollIntoView({ behavior: "smooth", block: "start" }); requestAnimationFrame(function () { ekranEl.querySelectorAll("[data-w]").forEach(function (i) { i.style.width = i.getAttribute("data-w") + "%"; }); }); } };
       requestAnimationFrame(function () { ekranEl.querySelectorAll("[data-w]").forEach(function (i) { i.style.width = i.getAttribute("data-w") + "%"; }); });
       $("#paylas").onclick = $("#paylas2").onclick = function () { kartAc("paylas"); };
       $("#kaydet").onclick = function () { kartAc("kaydet"); };
