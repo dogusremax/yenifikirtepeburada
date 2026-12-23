@@ -216,6 +216,15 @@ details .ans{padding:0 26px 24px;color:var(--steel);font-size:15px;max-width:680
 .fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{outline:none;border-color:var(--navy)}
 .fgroup textarea{resize:vertical;min-height:90px}
 .form-card .btn{width:100%;justify-content:center;margin-top:8px}
+.fchecks{display:flex;gap:22px;flex-wrap:wrap}
+.fkvkk{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:500;color:var(--steel);line-height:1.5;margin:4px 0 12px;cursor:pointer}
+.fkvkk input{width:18px;height:18px;flex:0 0 auto;margin-top:1px;accent-color:var(--red)}
+.flink{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--navy);text-decoration:underline;cursor:pointer}
+.fkvkk-metin{font-size:12.5px;line-height:1.55;color:var(--steel);background:#F4F6FA;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.fkvkk-metin p+p{margin-top:8px}
+.fhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ferr{color:#C0141F;font-size:14px;font-weight:700;margin:0 0 10px}
+.tried :invalid{border-color:#C0141F}
 .form-ok{display:none;text-align:center;padding:30px 10px}
 .form-ok .tick{width:64px;height:64px;border-radius:50%;background:#E9F7EE;color:#1C8A45;font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(37,211,102,.4);transition:transform .18s}
@@ -277,6 +286,13 @@ footer .logo{font-size:16px}
 <script src="dil.js"></script>
 <style id="ios-zoom">/* iPhone, 16px altı yazılı kutuya dokununca sayfayı büyütür; telefonda engelle */@media (max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}</style>
 <link rel="stylesheet" href="tel/css/intlTelInput.min.css"><link rel="stylesheet" href="tel/css/tel-kontrol.css?v=20261205">
+<script src="cerez.js" data-ga="G-ZNHG94R2JK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZNHG94R2JK');
+</script>
 </head>
 <body>
 
@@ -528,31 +544,33 @@ footer .logo{font-size:16px}
       </div>
     </div>
     <div class="form-card reveal">
-      <form id="applyForm" action="https://formspree.io/f/mdajqbgo" method="POST">
+      <form id="applyForm" novalidate>
         <h3>Danışman Adayı Başvuru Formu</h3>
-        <p class="fc-sub">Bilgileriniz yalnızca işe alım süreci için kullanılır.</p>
-        <input type="hidden" name="kaynak" value="Kariyer Sayfası">
-        <input type="hidden" name="_subject" value="🧲 Yeni Danışman Adayı Başvurusu">
+        <p class="fc-sub">Yalnızca 4 kısa soru. Bilgileriniz yalnızca işe alım süreci için kullanılır.</p>
         <div class="frow">
           <div class="fgroup"><label for="ad">Ad Soyad *</label><input id="ad" name="ad_soyad" required autocomplete="name"></div>
-          <div class="fgroup"><label for="tel">Telefon *</label><input id="tel" name="telefon" type="tel" required autocomplete="tel" placeholder="5XX XXX XX XX"></div>
+          <div class="fgroup"><label for="tel">Telefon *</label><input id="tel" name="telefon" type="tel" inputmode="tel" required autocomplete="tel" placeholder="5XX XXX XX XX"></div>
         </div>
-        <div class="fgroup"><label for="mail">E-posta</label><input id="mail" name="eposta" type="email" autocomplete="email"></div>
         <div class="frow">
           <div class="fgroup"><label for="ilce">Yaşadığınız ilçe *</label><input id="ilce" name="ilce" required placeholder="Örn. Kadıköy"></div>
-          <div class="fgroup"><label for="sektor">Mevcut / son sektörünüz *</label>
-            <select id="sektor" name="sektor" required>
+          <div class="fgroup"><label for="deneyim">Gayrimenkul deneyimi *</label>
+            <select id="deneyim" name="deneyim" required>
               <option value="" disabled selected>Seçin</option>
-              <option>Satış / Pazarlama</option>
-              <option>Bankacılık / Finans</option>
-              <option>Sigorta</option>
-              <option>Mağazacılık / Perakende</option>
-              <option>Gayrimenkul</option>
-              <option>Diğer</option>
+              <option>Yok</option><option>1 yıldan az</option><option>1–3 yıl</option><option>3 yıldan fazla</option>
             </select>
           </div>
         </div>
-        <div class="fgroup"><label for="neden">Bu işi neden istiyorsunuz? (kısaca)</label><textarea id="neden" name="motivasyon" placeholder="Birkaç cümle yeterli..."></textarea></div>
+        <div class="fgroup"><label for="mail">E-posta (isteğe bağlı)</label><input id="mail" name="eposta" type="email" autocomplete="email"></div>
+        <input type="hidden" name="utm" id="utm">
+        <input type="hidden" name="nereden" id="nereden" value="Kariyer sayfası">
+        <div class="fhp" aria-hidden="true"><label for="webSitesi">Web sitesi</label><input id="webSitesi" name="web_sitesi" tabindex="-1" autocomplete="off"></div>
+        <label class="fkvkk"><input type="checkbox" id="kvkk" name="kvkk" value="1" required>
+          <span><button type="button" class="flink" id="kvkkAc" aria-controls="kvkkMetin" aria-expanded="false">Aydınlatma metnini</button> okudum; başvurumun değerlendirilmesi için kişisel verilerimin işlenmesini kabul ediyorum. *</span></label>
+        <div class="fkvkk-metin" id="kvkkMetin" hidden>
+          <p><b>Kişisel Verilerin Korunması Aydınlatma Metni.</b> RE/MAX Doğuş (UMT GROUP Gayrimenkul Yatırım Danışmanlık İnş. San. Tic. Ltd. Şti., veri sorumlusu) bu formda paylaştığınız kimlik, iletişim, eğitim ve mesleki bilgilerinizi yalnızca danışmanlık başvurunuzu değerlendirmek ve sizinle iletişime geçmek amacıyla, 6698 sayılı KVKK'nın 5/2-c ve 5/2-f maddelerine dayanarak işleriz.</p>
+          <p>Verileriniz üçüncü kişilerle paylaşılmaz; başvuru süreci tamamlandıktan sonra en fazla 1 yıl saklanır ve ardından silinir. KVKK'nın 11. maddesindeki haklarınız için dogusremax@gmail.com adresine yazabilir ya da Dumlupınar Mah. Özen Sk. Nuhoğlu Yenitepe Sitesi 2. Etap A Blok D:2, Kadıköy / İstanbul adresine başvurabilirsiniz.</p>
+        </div>
+        <p class="ferr" id="formErr" role="alert" hidden></p>
         <button type="submit" class="btn btn-red" id="sendBtn">Başvurumu Gönder →</button>
       </form>
       <div class="form-ok" id="formOk">
@@ -657,20 +675,40 @@ vol.addEventListener('input',calc);calc();
   update();
 })();
 
-// ---- form
-var form=document.getElementById('applyForm'),ok=document.getElementById('formOk'),btn=document.getElementById('sendBtn');
+// ---- form: başvuru Apps Script'e (danisman-takip, action=adayBasvuru) gider; tabloya yazılır, Umut'a bildirim gider
+var BASVURU_URL='https://script.google.com/macros/s/AKfycbylNnt48KJxD-HBqoopEfYZjv4A06hKo3RjUclILLh9g8bDIno73dDti_PUFECC4F0utg/exec';
+var form=document.getElementById('applyForm'),ok=document.getElementById('formOk'),btn=document.getElementById('sendBtn'),err=document.getElementById('formErr');
+var qs=new URLSearchParams(location.search);
+var kaynakEtiket=(qs.get('kaynak')||qs.get('utm_source')||'').slice(0,40);
+if(qs.get('utm_campaign'))kaynakEtiket+=(kaynakEtiket?'/':'')+qs.get('utm_campaign').slice(0,40);
+document.getElementById('utm').value=kaynakEtiket.slice(0,60);
+document.getElementById('kvkkAc').addEventListener('click',function(){
+  var m=document.getElementById('kvkkMetin');m.hidden=!m.hidden;this.setAttribute('aria-expanded',String(!m.hidden));
+});
+function hataGoster(t){err.textContent=t;err.hidden=false}
 form.addEventListener('submit',function(ev){
   ev.preventDefault();
+  err.hidden=true;
+  if(!form.checkValidity()){
+    form.classList.add('tried');
+    var ilk=form.querySelector(':invalid');
+    hataGoster(ilk&&ilk.id==='kvkk'?'Devam etmek için aydınlatma metnini onaylayın.':'Lütfen * ile işaretli alanları doldurun.');
+    if(ilk)ilk.focus();
+    return;
+  }
+  var veri={action:'adayBasvuru'};
+  new FormData(form).forEach(function(v,k){veri[k]=v});
   btn.disabled=true;btn.textContent='Gönderiliyor...';
-  var fd=new FormData(form);var _em=form.querySelector('[name="eposta"]');if(_em&&_em.value){fd.append('_replyto',_em.value);}
-  fetch(form.action,{method:'POST',body:fd,headers:{'Accept':'application/json'}})
-  .then(function(r){
-    if(r.ok){form.style.display='none';ok.style.display='block'}
-    else{throw new Error()}
+  fetch(BASVURU_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(veri)})
+  .then(function(r){return r.json()})
+  .then(function(j){
+    if(!j.success)throw new Error(j.error||'');
+    form.style.display='none';ok.style.display='block';
+    try{if(window.metaLead)metaLead('kariyer-basvuru');if(window.gtag)gtag('event','generate_lead',{form_name:'kariyer-basvuru'});}catch(e){}
   })
-  .catch(function(){
+  .catch(function(e){
     btn.disabled=false;btn.textContent='Başvurumu Gönder →';
-    alert('Gönderim sırasında bir sorun oluştu. Lütfen tekrar deneyin veya WhatsApp üzerinden yazın.');
+    hataGoster((e&&e.message&&e.message.indexOf('Fetch')<0&&e.message.indexOf('JSON')<0&&e.message)||'Gönderim sırasında bir sorun oluştu. Lütfen tekrar deneyin veya WhatsApp üzerinden yazın.');
   });
 });
 </script>
