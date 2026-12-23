@@ -102,6 +102,8 @@ summary{font-weight:700;cursor:pointer}
 #mid .tap{margin-top:20px;animation:none}
 </style></head><body>
 <div id="santa"><video id="santaV" src="santa.mp4" poster="santa.jpg" playsinline webkit-playsinline preload="auto"></video><button id="santaSes" type="button">🔊 Sesi kapat</button><button id="santaGec" type="button">Geç ›</button><div id="santaAlt" aria-live="polite"></div><button id="santaGo" type="button">Hemen tıkla →</button></div>
+<script>/* Reels'ten gelen (?r=1) videoyu zaten izledi: Noel Baba atlanır, doğrudan çark açılır */
+if(new URLSearchParams(location.search).get('r')==='1')document.getElementById('santa').remove();</script>
 
 <button id="snd" aria-label="Sesi aç/kapat" style="position:fixed;top:10px;right:10px;z-index:40;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px">🔊</button>
 <h1>Meslek <span>Çarkıfelek</span></h1>
@@ -1890,6 +1892,7 @@ document.fonts.ready.then(chips);chips();showRights();
 </script><script>/* Noel Baba girişi: video oynar, "tıkla" anında buton belirir, buton çarka geçirir */
 (function(){const TIKLA=6.4; // "Hemen tıkla!" dendiği saniye (sesten ölçüldü)
 const ALT=[[0.35,2.15,'<b>2027</b> yılında hangi mesleği'],[2.15,5.2,'yapacağını görmek ister misin?']];const alt=document.getElementById('santaAlt');let altNo=-1;
+if(!document.getElementById('santa'))return;
 const w=document.getElementById('santa'),v=document.getElementById('santaV'),go=document.getElementById('santaGo'),ses=document.getElementById('santaSes');
 const goster=()=>go.classList.add('on');
 v.addEventListener('timeupdate',()=>{const t=v.currentTime;if(t>=TIKLA)goster();const i=ALT.findIndex(a=>t>=a[0]&&t<a[1]);if(i!==altNo){altNo=i;if(i>=0)alt.innerHTML=ALT[i][2];alt.classList.toggle('on',i>=0)}});v.addEventListener('ended',goster);
