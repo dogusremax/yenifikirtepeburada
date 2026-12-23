@@ -1168,7 +1168,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = KariyerDNA
       requestAnimationFrame(function () { ekranEl.querySelectorAll("[data-w]").forEach(function (i) { i.style.width = i.getAttribute("data-w") + "%"; }); });
       $("#paylas").onclick = $("#paylas2").onclick = function () { kartAc("paylas"); };
       $("#kaydet").onclick = function () { kartAc("kaydet"); };
-      $("#devam").onclick = function () { git("marka"); };
+      $("#devam").onclick = function () { olay("kariyer_git", s.birincil.toLowerCase()); var u = "https://yenifikirtepeburada.com/kariyer.html?utm_source=cark&utm_medium=dna&dna=" + encodeURIComponent(s.birincil.toLowerCase()); try { window.top.location.href = u; } catch (_) { location.href = u; } };
       $("#yeniden").onclick = function () { durum = yeniDurum(); kaydet(); olay("yeniden_coz"); git("alan"); };
     });
     olay("sonuc_gor", s.birincil.toLowerCase());
