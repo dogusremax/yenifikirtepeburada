@@ -282,6 +282,22 @@ footer .logo{font-size:16px}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+.steps{background:var(--cloud);padding:72px 0}
+.steps h2{margin-bottom:28px}
+.steps-list{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 30px;padding:0}
+.steps-list li{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.steps-list b{flex:0 0 40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--disp);font-size:20px;display:flex;align-items:center;justify-content:center}
+.steps-list h3{font-size:18px;margin-bottom:4px}
+.steps-list p{color:var(--steel);font-size:15px}
+.sticky-cta{display:none}
+@media(max-width:960px){
+  .steps-list{grid-template-columns:1fr}
+  .steps{padding:56px 0}
+  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 90px 12px 16px;background:linear-gradient(0deg,rgba(8,27,56,.96),rgba(8,27,56,.82));transform:translateY(110%);transition:transform .3s}
+  .sticky-cta.on{transform:none}
+  .sticky-cta .btn{width:100%;justify-content:center;padding:14px 20px}
+}
 </style>
 <script src="dil.js"></script>
 <style id="ios-zoom">/* iPhone, 16px altı yazılı kutuya dokununca sayfayı büyütür; telefonda engelle */@media (max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}</style>
@@ -331,8 +347,8 @@ footer .logo{font-size:16px}
         <span class="badge">🌍 Global RE/MAX ağı</span>
         <span class="badge">✈️ Kıbrıs · Dubai · Londra</span>
       </div>
-      <h1>Kariyerin<br>tam burada<br><span class="accent">yükseliyor.</span></h1>
-      <p class="lead">Türkiye'nin en büyük kentsel dönüşümü Yeni Fikirtepe'nin merkezinde, teknolojisini kendi geliştiren bir ofiste gayrimenkul danışmanı olun. Deneyim şart değil — satış tutkusu şart.</p>
+      <h1>Deneyim şart değil.<br>11 derste sıfırdan<br><span class="accent">danışman olun.</span></h1>
+      <p class="lead">Yeni Fikirtepe'nin merkezinde, mentorlu 90 günlük saha dönemiyle gayrimenkul danışmanlığına başlayın. Önce ofisimizde bir Gölge Gün geçirir, işi ve ekibi tanırsınız.</p>
       <div class="hero-ctas">
         <a class="btn btn-red" href="#basvur">Başvurunu Yap</a>
         <a class="btn btn-ghost" href="#neden">Ofisi Tanı ↓</a>
@@ -357,6 +373,20 @@ footer .logo{font-size:16px}
     </div>
   </div>
 </div>
+
+<!-- ============ ADIMLAR ============ -->
+<section class="steps" id="adimlar">
+  <div class="wrap">
+    <span class="eyebrow">Nasıl işliyor?</span>
+    <h2>3 adımda tanışıyoruz.</h2>
+    <ol class="steps-list">
+      <li><b>1</b><div><h3>Formu doldurun</h3><p>4 kısa soru, yaklaşık 1 dakika.</p></div></li>
+      <li><b>2</b><div><h3>Sizi arıyoruz</h3><p>2 iş günü içinde kısa bir telefon görüşmesi.</p></div></li>
+      <li><b>3</b><div><h3>Gölge Gün</h3><p>Bir gününüzü ofiste geçirir, işi ve ekibi yerinde görürsünüz.</p></div></li>
+    </ol>
+    <a class="btn btn-red" href="#basvur">Başvurunu Yap</a>
+  </div>
+</section>
 
 <!-- ============ WHY ============ -->
 <section class="why" id="neden">
@@ -494,43 +524,6 @@ footer .logo{font-size:16px}
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section class="faq" id="sss">
-  <div class="wrap">
-    <div class="reveal">
-      <span class="eyebrow">Merak Edilenler</span>
-      <h2>Aklınızdaki sorular.</h2>
-    </div>
-    <div class="faq-list reveal">
-      <details>
-        <summary>Hiç emlak deneyimim yok, başvurabilir miyim?</summary>
-        <div class="ans">Evet — hatta danışmanlarımızın çoğu bu işe sıfır emlak deneyimiyle başladı. Doğuşla 1. Vites programı tam da bunun için var: 11 derste mesleğin tamamını uygulamalı öğrenir, ardından 90 gün boyunca mentor eşliğinde sahada çalışırsınız.</div>
-      </details>
-      <details>
-        <summary>Kazanç modeli nasıl işliyor? Maaş var mı?</summary>
-        <div class="ans">RE/MAX sisteminde danışmanlar sabit maaş yerine komisyon paylaşımıyla kazanır. Bu, kazancınızın tavanı olmadığı anlamına gelir. Paylaşım oranlarını ve gerçekçi ilk yıl projeksiyonunu görüşmede net rakamlarla, şeffaf biçimde paylaşıyoruz.</div>
-      </details>
-      <details>
-        <summary>İlk kazancımı ne zaman elde ederim?</summary>
-        <div class="ans">Dürüst cevap: kişiye göre değişir. Programımız ilk 90 günü hedeflerle yapılandırır — ilk ay portföy oluşturma, ikinci ay ilk teklifler, üçüncü ayda ilk kapanış hedefi. Disiplinli çalışan danışmanlarımız genellikle bu takvime yakın ilerler.</div>
-      </details>
-      <details>
-        <summary>Çalışma saatleri nasıl? Ofise gelmek zorunda mıyım?</summary>
-        <div class="ans">Gayrimenkul danışmanlığı esnek ama disiplin isteyen bir iştir. Randevularınızı kendiniz planlarsınız; ofisimizde ortak nöbet takvimi, haftalık toplantılar ve ekip etkinlikleri düzenli işler. Ofis kültürü bizim için ciddi bir değerdir.</div>
-      </details>
-      <details>
-        <summary>Yurt dışı taraflarında (Kıbrıs, Dubai, Londra) nasıl çalışabilirim?</summary>
-        <div class="ans">Ofisimizin Kuzey Kıbrıs'ta mülk yatırımları ve Golden Visa işlemleri yürüten ayrı bir yatırım verteli, ayrıca Dubai'de anlaşmalı şirketleri ile Londra ve diğer yurt dışı bağlantıları var. Eğitimini tamamlayan danışmanlar, Türkiye portföyünün yanında bu uluslararası yatırım fırsatlarını da müşterilerine sunabilir — her biri ek bir kazanç kanalı demektir.</div>
-      </details>
-      <details>
-        <summary>Başvuru süreci nasıl ilerliyor?</summary>
-        <div class="ans">Üç adım: formu doldurursunuz, 2 iş günü içinde kısa bir telefon görüşmesi yaparız, uygun bulunursa ofiste Broker Umut Tokkuş ile yüz yüze görüşürsünüz. Son adımda bir gününüzü ofiste geçirir, işi ve ekibi yerinde tanırsınız.</div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ APPLY ============ -->
 <section class="apply" id="basvur">
   <div class="wrap apply-grid">
     <div class="apply-side reveal">
@@ -582,6 +575,46 @@ footer .logo{font-size:16px}
   </div>
 </section>
 
+<!-- ============ FAQ ============ -->
+<section class="faq" id="sss">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Merak Edilenler</span>
+      <h2>Aklınızdaki sorular.</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details>
+        <summary>Hiç emlak deneyimim yok, başvurabilir miyim?</summary>
+        <div class="ans">Evet — hatta danışmanlarımızın çoğu bu işe sıfır emlak deneyimiyle başladı. Doğuşla 1. Vites programı tam da bunun için var: 11 derste mesleğin tamamını uygulamalı öğrenir, ardından 90 gün boyunca mentor eşliğinde sahada çalışırsınız.</div>
+      </details>
+      <details>
+        <summary>Kazanç modeli nasıl işliyor? Maaş var mı?</summary>
+        <div class="ans">RE/MAX sisteminde danışmanlar sabit maaş yerine komisyon paylaşımıyla kazanır. Bu, kazancınızın tavanı olmadığı anlamına gelir. Paylaşım oranlarını ve gerçekçi ilk yıl projeksiyonunu görüşmede net rakamlarla, şeffaf biçimde paylaşıyoruz.</div>
+      </details>
+      <details>
+        <summary>İlk kazancımı ne zaman elde ederim?</summary>
+        <div class="ans">Dürüst cevap: kişiye göre değişir. Programımız ilk 90 günü hedeflerle yapılandırır — ilk ay portföy oluşturma, ikinci ay ilk teklifler, üçüncü ayda ilk kapanış hedefi. Disiplinli çalışan danışmanlarımız genellikle bu takvime yakın ilerler.</div>
+      </details>
+      <details>
+        <summary>Çalışma saatleri nasıl? Ofise gelmek zorunda mıyım?</summary>
+        <div class="ans">Gayrimenkul danışmanlığı esnek ama disiplin isteyen bir iştir. Randevularınızı kendiniz planlarsınız; ofisimizde ortak nöbet takvimi, haftalık toplantılar ve ekip etkinlikleri düzenli işler. Ofis kültürü bizim için ciddi bir değerdir.</div>
+      </details>
+      <details>
+        <summary>Yurt dışı taraflarında (Kıbrıs, Dubai, Londra) nasıl çalışabilirim?</summary>
+        <div class="ans">Ofisimizin Kuzey Kıbrıs'ta mülk yatırımları ve Golden Visa işlemleri yürüten ayrı bir yatırım ekibi, ayrıca Dubai'de anlaşmalı şirketleri ile Londra ve diğer yurt dışı bağlantıları var. Eğitimini tamamlayan danışmanlar, Türkiye portföyünün yanında bu uluslararası yatırım fırsatlarını da müşterilerine sunabilir — her biri ek bir kazanç kanalı demektir.</div>
+      </details>
+      <details>
+        <summary>Başvuru süreci nasıl ilerliyor?</summary>
+        <div class="ans">Üç adım: formu doldurursunuz, 2 iş günü içinde kısa bir telefon görüşmesi yaparız, uygun bulunursa ofiste Broker Umut Tokkuş ile yüz yüze görüşürsünüz. Son adımda bir gününüzü ofiste geçirir, işi ve ekibi yerinde tanırsınız.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPLY ============ -->
+
+
+<div class="sticky-cta" id="stickyCta"><a class="btn btn-red" href="#basvur">Hemen Başvur →</a></div>
 <a class="wa-float" href="https://wa.me/902163151515?text=Merhaba%2C%20dan%C4%B1%C5%9Fmanl%C4%B1k%20kariyeri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp ile iletişim">
   <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2A10 10 0 0 0 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3a10 10 0 1 0 0-20zm0 18.2c-1.6 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 0 1 3.8 12 8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4c.1-.2.2-.3.2-.5.1-.2 0-.3 0-.5-.1-.1-.5-1.3-.7-1.8-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4z"/></svg>
 </a>
@@ -675,6 +708,9 @@ vol.addEventListener('input',calc);calc();
   update();
 })();
 
+(function(){var c=document.getElementById('stickyCta'),f=document.getElementById('basvur'),h=document.getElementById('top');
+function g(){var y=window.scrollY,hb=h.getBoundingClientRect().bottom,fr=f.getBoundingClientRect();c.classList.toggle('on',hb<0&&!(fr.top<innerHeight*.6&&fr.bottom>0))}
+addEventListener('scroll',g,{passive:true});g()})();
 // ---- form: başvuru Apps Script'e (danisman-takip, action=adayBasvuru) gider; tabloya yazılır, Umut'a bildirim gider
 var BASVURU_URL='https://script.google.com/macros/s/AKfycbylNnt48KJxD-HBqoopEfYZjv4A06hKo3RjUclILLh9g8bDIno73dDti_PUFECC4F0utg/exec';
 var form=document.getElementById('applyForm'),ok=document.getElementById('formOk'),btn=document.getElementById('sendBtn'),err=document.getElementById('formErr');
