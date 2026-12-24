@@ -105,32 +105,70 @@ summary{font-weight:700;cursor:pointer}
 html,body{overflow-x:hidden}
 body{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}
 @media (max-height:700px){#stage{width:min(72vw,38vh,520px);margin-top:30px}#suspense{height:24px;margin-top:6px}#rights{margin-top:8px}h1{margin:2px 0 6px}}
+/* Gece Mavisi Premium · kurumsal 3D (24 Ara 2026) */
+body{background:radial-gradient(120% 70% at 50% 0%,#14234F,#070D24 70%);justify-content:flex-start;padding-left:22px;padding-right:22px}
+#lights{display:none}
+#top{width:100%;max-width:440px;display:flex;justify-content:space-between;align-items:center;padding:6px 52px 12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-family:Archivo,sans-serif}
+#top .logo{font-size:13px;letter-spacing:.16em}#top .logo b{font-weight:700;color:#E8414F}#top .yer{font-size:11px;color:#9AA5C0;letter-spacing:.06em}
+#snd{width:36px!important;height:36px!important;font-size:16px!important;background:rgba(255,255,255,.08)!important;top:max(10px,env(safe-area-inset-top))!important}
+#kick{margin-top:clamp(40px,7vh,64px);font:400 11px Archivo,sans-serif;letter-spacing:.24em;color:#9AA5C0}
+h1{font:600 clamp(24px,7vw,30px)/1.12 Archivo,sans-serif;text-align:center;margin:8px 0 6px;letter-spacing:-.01em;max-width:440px}
+#alt{font:300 14px/1.45 Archivo,sans-serif;color:#9AA5C0;text-align:center;margin:0 6px;max-width:380px}
+#scene{perspective:900px;margin-top:clamp(30px,5vh,44px)}
+#stage{margin-top:0;transform-style:preserve-3d;transform:rotateX(22deg)}
+#wheelWrap{box-shadow:0 0 0 1.5px #C9CED9,0 1px 0 1.5px #8C93A3,0 2px 0 1.5px #8C93A3,0 3px 0 1.5px #868D9D,0 4px 0 1.5px #808797,0 5px 0 1.5px #7A8191,0 6px 0 1.5px #747B8B,0 7px 0 1.5px #6E7585,0 8px 0 1.5px #686F7F,0 9px 0 1.5px #626979,0 10px 0 1.5px #5C6373,0 11px 0 1.5px #565D6D,0 12px 0 1.5px #505767,0 13px 0 1.5px #4A5161,0 14px 0 1.5px #444B5B,0 15px 0 1.5px #3E4555,0 40px 40px rgba(0,0,0,.55)}
+#hub{width:15%;background:radial-gradient(circle at 35% 30%,#fff,#B9C0CF 55%,#5A6378);box-shadow:0 5px 10px rgba(0,0,0,.5),inset 0 -3px 6px rgba(0,0,0,.25)}
+#hub b{display:none}
+#pointer{width:44px;height:64px;margin-left:-22px;top:-40px;rotate:x -30deg;translate:0 0 40px;filter:drop-shadow(0 8px 6px rgba(0,0,0,.5))}
+#mid{background:radial-gradient(circle,rgba(7,13,36,.9),rgba(7,13,36,.75))}
+#spin{margin-top:clamp(30px,5.5vh,48px);width:100%;max-width:400px}
+#rights,#suspense{display:none!important}
+#guven{margin-top:auto;width:100%;max-width:440px;text-align:center;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-family:Archivo,sans-serif}
+#guven .g{font-size:11.5px;opacity:.85}#guven .adr{font-size:10.5px;color:#9AA5C0;margin-top:6px;line-height:1.5}#guven a{color:#9AA5C0}
+#end{background:radial-gradient(120% 70% at 50% 0%,#14234F,#070D24 70%)}
+#end .ust b{color:#E8414F;font-weight:700}
+#end .guv{margin-top:14px;text-align:center;font-size:11.5px;opacity:.6}
+@media (max-height:700px){#scene{margin-top:22px}#alt{display:none}}
+/* Sade sonuç kartı ve sabit boyut (24 Ara 2026, Umut) */
+#result{display:flex!important;flex-direction:column;justify-content:center;height:88px!important;min-height:88px;width:100%;max-width:400px;margin-top:clamp(22px,4svh,34px);padding:0 18px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.04);text-align:center;transition:border-color .4s,background .4s}
+#result small{font:400 12px Archivo,sans-serif;letter-spacing:.06em;color:#9AA5C0;opacity:1;margin:0 0 6px}
+#result b{font:600 24px/1.15 Archivo,sans-serif;color:#fff!important;letter-spacing:-.01em;transition:opacity .4s}
+#result.bos b{display:none}#result.bos small{margin:0;font-size:13px}
+#result.yes{border-color:rgba(232,65,79,.55);background:rgba(200,32,47,.10)}
+#mid{display:none!important}
+#stage{width:min(82vw,43svh,380px)}
+#spin{margin-top:16px}
+#pointer{width:36px;height:53px;margin-left:-18px;top:-50px}
+#wheelWrap{box-shadow:0 0 0 1.5px #C9CED9,0 1px 0 1.5px #8C93A3,0 2px 0 1.5px #8C93A3,0 3px 0 1.5px #868D9D,0 4px 0 1.5px #808797,0 5px 0 1.5px #7A8191,0 6px 0 1.5px #747B8B,0 7px 0 1.5px #6E7585,0 8px 0 1.5px #686F7F,0 9px 0 1.5px #626979,0 10px 0 1.5px #5C6373,0 11px 0 1.5px #565D6D,0 12px 0 1.5px #505767,0 30px 40px rgba(0,0,0,.55)}
+@media (max-height:700px){#kick{display:none}#scene{margin-top:44px}}
 </style></head><body>
 <div id="santa"><video id="santaV" src="santa.mp4" poster="santa.jpg" playsinline webkit-playsinline preload="auto"></video><button id="santaSes" type="button">🔊 Sesi kapat</button><button id="santaGec" type="button">Geç ›</button><div id="santaAlt" aria-live="polite"></div><button id="santaGo" type="button">Hemen tıkla →</button></div>
 <script>/* Reels'ten (?r=1) ya da hikâyeden (?r=2) gelen videoyu zaten izledi: Noel Baba atlanır, doğrudan çark açılır */
 if(/^[12]$/.test(new URLSearchParams(location.search).get('r')||''))document.getElementById('santa').remove();</script>
 
 <button id="snd" aria-label="Sesi aç/kapat" style="position:fixed;top:10px;right:10px;z-index:40;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px">🔊</button>
-<h1>Meslek <span>Çarkıfelek</span></h1>
-<div id="stage">
+<div id="kick">KARİYER OYUNU · 2027</div>
+<h1>2027'de hangi meslek size yakışır?</h1>
+<div id="scene"><div id="stage">
  <div id="lights"></div>
  <div id="wheelWrap"><canvas id="c" width="1040" height="1040"></canvas></div>
  <div id="hub"><b></b></div>
  <div id="mid"><div class="in"><div class="y">2027'de</div><div class="k" id="midj"></div><div class="o">olmalısın.</div><div class="n" id="midn"></div><div class="tap" id="midt"></div></div></div>
- <div id="fog"><div class="in"><div class="k">3 hakkınız var</div><div class="m">Basın ve <b>2027'deki</b> mesleğinizi görün</div><div class="tap">DOKUNUN</div></div></div>
+ <div id="fog" class="off" style="display:none"><div class="in"><div class="k">3 hakkınız var</div><div class="m">Basın ve <b>2027'deki</b> mesleğinizi görün</div><div class="tap">DOKUNUN</div></div></div>
  <div id="flare"></div>
- <svg id="pointer" viewBox="0 0 38 54"><path d="M19 54 L2 18 A19 19 0 1 1 36 18 Z" fill="#fff" stroke="#050A30" stroke-width="2"/><circle cx="19" cy="17" r="6" fill="#DC1C2E"/></svg>
-</div>
-<button id="spin">2027'de hangi meslekte olmalısın?</button>
+ <svg id="pointer" viewBox="0 0 40 58"><defs><linearGradient id="pgK" x1="0" x2="1"><stop offset="0" stop-color="#8E0F1B"/><stop offset=".42" stop-color="#F0505E"/><stop offset=".6" stop-color="#DC1C2E"/><stop offset="1" stop-color="#7A0C16"/></linearGradient><radialGradient id="pgT" cx="38%" cy="30%" r="70%"><stop offset="0" stop-color="#FF9AA3"/><stop offset=".5" stop-color="#DC1C2E"/><stop offset="1" stop-color="#7A0C16"/></radialGradient><radialGradient id="pgC" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9AA3B5"/></radialGradient></defs><path d="M20 57 L5 20 A16 16 0 1 1 35 20 Z" fill="url(#pgK)"/><circle cx="20" cy="17" r="15.5" fill="url(#pgT)"/><ellipse cx="15" cy="10" rx="6" ry="3.5" fill="#fff" opacity=".35"/><circle cx="20" cy="17" r="5.5" fill="url(#pgC)"/></svg>
+</div></div>
+<div id="result" class="bos"><small>Çarkı çevirin, sonucunuz burada görünür</small><b>&nbsp;</b></div>
+<button id="spin">Çarkı çevir</button>
 <div id="suspense"></div>
 <div id="rights"></div>
-<div id="result"></div>
 <details open style="display:none"><summary>Meslek grupları (<span id="cnt"></span> seçili)</summary>
  <div class="tools"><button class="g" id="all">Hepsini seç</button><button class="g" id="none">Hiçbirini seçme</button></div>
  <div class="add"><input id="newJob" placeholder="Kendi mesleğinizi ekleyin" maxlength="24"><button id="addBtn">Ekle</button></div>
  <div id="chips"></div>
 </details>
-<div id="end"><div class="box"><div class="ust">RE/MAX DOĞUŞ</div><div class="bos"></div><div class="on1">Aklın yolu bir.</div><div class="t">Sıra<br>sende.</div><p>12 soru. 3 dakika.</p><div class="bos"></div><a href="#" id="endgo">Gerçeğini öğren <span>→</span></a><div class="alt"><a href="tel:+902163151515">Ya da arayın: 0216 315 15 15</a></div></div></div>
+<div id="guven"><div class="g">✓ Ücretsiz &nbsp;·&nbsp; ✓ Kayıt istemez &nbsp;·&nbsp; ✓ Telefon istemez</div><div class="adr">UMT Group Gayrimenkul · Nuhoğlu Yenitepe, Kadıköy<br><a href="tel:+902163151515">0216 315 15 15</a> · <a href="https://dogusremax.github.io/kariyer/kariyer-dna/kvkk.html" target="_blank" rel="noopener">Gizlilik ve KVKK</a></div></div>
+<div id="end"><div class="box"><div class="ust"><b>RE/MAX</b> DOĞUŞ · KADIKÖY</div><div class="bos"></div><div class="on1">Aklın yolu bir.</div><div class="t">Sıra<br>sende.</div><p>12 soru. 3 dakika.</p><div class="bos"></div><a href="#" id="endgo">Gerçeğini öğren <span>→</span></a><div class="alt"><a href="tel:+902163151515">Ya da arayın: 0216 315 15 15</a></div></div></div>
 <script>
 /* Anonim sayaç (Umut 23.12): ziyaret başına rastgele numara, yalnız bu sekmede durur; ad, telefon, IP kaydedilmez. Özet: /cark/takip.html */
 var CARK_SAY=(function(){
@@ -1710,29 +1748,34 @@ const DEF="Pilot,Bankacı,Doktor,Hemşire,Öğretmen,Mühendis,Yazılımcı,Mima
 const SEL=["Pilot","Bankacı","Mühendis","Mimar","Avukat","Pazarlamacı","Psikolog","Astronot","Influencer","Veteriner","Emlak Danışmanı"];
 let jobs=SEL.map(n=>({n,on:true})).concat(DEF.filter(n=>!SEL.includes(n)).map(n=>({n,on:false})));
 const cv=document.getElementById('c'),cx=cv.getContext('2d'),S=cv.width,R=S/2;
-const COL=['#DC1C2E','#050A30','#FB5160','#12206b','#910B19','#fff'];
+const COL=['#101B3F','#172654','#1E2F63'];
 let rot=0,spinning=false;
 function active(){return jobs.filter(j=>j.on).map(j=>j.n)}
 function draw(){
  const a=active(),n=a.length;cx.clearRect(0,0,S,S);
- if(!n){cx.fillStyle='#12206b';cx.beginPath();cx.arc(R,R,R,0,7);cx.fill();cx.fillStyle='#fff';cx.font='800 48px Plus Jakarta Sans';cx.textAlign='center';cx.fillText('Meslek seçin',R,R);return}
- const step=2*Math.PI/n;
+ if(!n){cx.fillStyle='#101B3F';cx.beginPath();cx.arc(R,R,R,0,7);cx.fill();cx.fillStyle='#fff';cx.font='500 48px Archivo';cx.textAlign='center';cx.fillText('Meslek seçin',R,R);return}
+ const step=2*Math.PI/n,hi=idxNow(n); // kırmızı dilim: o an ibrenin altındaki meslek (döndükçe yer değiştirir)
+ // zemin halkası
+ cx.fillStyle='#0A1230';cx.beginPath();cx.arc(R,R,R,0,7);cx.fill();
  for(let i=0;i<n;i++){
-  const a0=rot+i*step-Math.PI/2-step/2, a1=a0+step;
-  let c=COL[i%2==0?(i%4==0?0:2):1]; if(n%2&&i==n-1)c='#910B19';
-  const g=cx.createRadialGradient(R,R,R*.1,R,R,R);g.addColorStop(0,shade(c,-.25));g.addColorStop(.7,c);g.addColorStop(1,shade(c,.12));
-  cx.beginPath();cx.moveTo(R,R);cx.arc(R,R,R-4,a0,a1);cx.closePath();cx.fillStyle=g;cx.fill();
-  cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=3;cx.stroke();
-  {const px=R+Math.cos(a0)*(R-14),py=R+Math.sin(a0)*(R-14);const pg=cx.createRadialGradient(px-3,py-3,1,px,py,11);pg.addColorStop(0,'#fff');pg.addColorStop(1,'#c9962e');cx.fillStyle=pg;cx.beginPath();cx.arc(px,py,10,0,7);cx.fill()}
+  const a0=rot+i*step-Math.PI/2-step/2, a1=a0+step,on=i===hi;
+  const g=cx.createRadialGradient(R,R,R*.15,R,R,R);
+  if(on){g.addColorStop(0,'#8E0F1B');g.addColorStop(.6,'#D61F2F');g.addColorStop(1,'#F04A58')}
+  else{const c=i%2?'#16244F':'#0F1A3D';g.addColorStop(0,shade(c,-.35));g.addColorStop(.75,c);g.addColorStop(1,shade(c,.08))}
+  cx.beginPath();cx.moveTo(R,R);cx.arc(R,R,R-34,a0,a1);cx.closePath();cx.fillStyle=g;cx.fill();
+  cx.strokeStyle='rgba(255,255,255,.12)';cx.lineWidth=2;cx.stroke();
   cx.save();cx.translate(R,R);cx.rotate(a0+step/2);cx.textAlign='center';cx.textBaseline='middle';
-  cx.fillStyle='#fff';cx.shadowColor='rgba(0,0,0,.6)';cx.shadowBlur=6;
-  const fs=Math.max(22,Math.min(48,R*2*Math.PI/n*.3));cx.font='800 '+fs+'px Plus Jakarta Sans,sans-serif';
-  let f2=fs;while(cx.measureText(a[i]).width>R-60-110-24&&f2>14){f2-=2;cx.font='800 '+f2+'px Plus Jakarta Sans,sans-serif'}
-  cx.fillText(a[i],(110+R-60)/2,0);cx.restore();
+  cx.fillStyle=on?'#fff':'rgba(232,236,245,.88)';
+  const fs=Math.max(24,Math.min(46,R*2*Math.PI/n*.3));cx.font=(on?'600 ':'500 ')+fs+'px Archivo,sans-serif';
+  const r0=96,r1=R-66;let f2=fs;while(cx.measureText(a[i]).width>r1-r0&&f2>14){f2-=2;cx.font='500 '+f2+'px Archivo,sans-serif'}
+  cx.fillText(a[i],(r0+r1)/2,0);cx.restore();
  }
- // gloss
- const gl=cx.createLinearGradient(0,0,S,S);gl.addColorStop(0,'rgba(255,255,255,.18)');gl.addColorStop(.5,'rgba(255,255,255,0)');gl.addColorStop(1,'rgba(0,0,0,.2)');
- cx.fillStyle=gl;cx.beginPath();cx.arc(R,R,R-4,0,7);cx.fill();
+ // dış halka: ince çentikler
+ cx.strokeStyle='rgba(255,255,255,.14)';cx.lineWidth=2;cx.beginPath();cx.arc(R,R,R-34,0,7);cx.stroke();
+ for(let i=0;i<n*4;i++){const t=rot+i*step/4-Math.PI/2-step/2,L=i%4?10:20;cx.strokeStyle=i%4?'rgba(255,255,255,.18)':'rgba(255,255,255,.45)';cx.lineWidth=i%4?2:3;cx.beginPath();cx.moveTo(R+Math.cos(t)*(R-30),R+Math.sin(t)*(R-30));cx.lineTo(R+Math.cos(t)*(R-30+L),R+Math.sin(t)*(R-30+L));cx.stroke()}
+ // yumuşak ışık
+ const gl=cx.createRadialGradient(R*.7,R*.5,10,R,R,R);gl.addColorStop(0,'rgba(255,255,255,.08)');gl.addColorStop(1,'rgba(0,0,0,.18)');
+ cx.fillStyle=gl;cx.beginPath();cx.arc(R,R,R,0,7);cx.fill();
 }
 function shade(h,p){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(p<0?v*(1+p):v+(255-v)*p)));return `rgb(${f(r)},${f(g)},${f(b)})`}
 // ışıklar
@@ -1829,7 +1872,7 @@ document.getElementById('dnaBack').onclick=()=>document.getElementById('dnaWrap'
 document.getElementById('mid').onclick=()=>spin();
 document.getElementById('fog').onclick=()=>{document.getElementById('fog').classList.add('off');try{audio();ac.resume();bell(784,ac.currentTime,.15)}catch(e){}try{YZS.ac();YZS.muzik('lobi')}catch(e){}};
 function showRights(){document.getElementById('rights').innerHTML=rights>0?`Kalan hakkınız: <b>${rights}</b> / 3`:'Haklarınız bitti';
- btn.textContent=rights>0?'2027\'de hangi meslekte olmalısın?':'Haklarınız bitti';btn.disabled=rights<=0||spinning}
+ btn.textContent=rights>0?(rights<3?'Çarkı tekrar çevir':'Çarkı çevir'):'Testi başlat · 3 dk';btn.disabled=rights<=0||spinning}
 // çubuğa takılıp geri sekme fiziği: d = ibre ile Emlak Danışmanı ortası arasındaki fark (dilim cinsinden)
 function humpF(d,p,w){const x=Math.abs(d-p);return x<w?1-x/w:0}
 function simTail(d0,v0,c1,c2,K,w){const dt=1/240,tr=[d0];let d=d0,v=v0;
@@ -1850,7 +1893,7 @@ function spin(){
  if(rights<=0||spinning)return;document.getElementById('mid').classList.remove('on');const fg=document.getElementById('fog');if(!fg.classList.contains('off')){fg.click();return}
  const a=active(),n=a.length;if(n<2)return;
  try{audio();ac.resume()}catch(e){}
- hold=false;rights--;spinning=true;showRights();try{CARK_SAY('cark_cevir',String(3-rights))}catch(e){}res.className='';res.innerHTML='';
+ hold=false;rights--;spinning=true;showRights();res.className='bos';res.innerHTML='<small>Çark dönüyor…</small><b>&nbsp;</b>';try{CARK_SAY('cark_cevir',String(3-rights))}catch(e){}
  const step=2*Math.PI/n,ti0=a.indexOf(TARGET),ti=ti0>=0?ti0:Math.floor(Math.random()*n),start=rot;
  let fin=-ti*step;while(start-fin<2*Math.PI*7)fin-=2*Math.PI;
  const P=4.1,DM=4800,D0=1.6,TT=ZIL,dF=-.12-Math.random()*.16; // TT: yavaşlama fazının süresi = sonuç zilinin süresi
@@ -1868,28 +1911,28 @@ function spin(){
   if(el<DM){const tm=TS*el/DM;rot=start-total*(1-Math.pow(1-tm,P));sp=total*P*Math.pow(1-tm,P-1)*TS/(DM/1000)}
   else{if(!cut){cut=true;try{YZS.durdur(.6)}catch(e){}}const i=Math.floor((el-DM)/1000*240);let d;if(i>=tail.length-1){d=tail[tail.length-1];done=true}else d=tail[i];
    const nr=fin+d*step;sp=Math.abs(nr-rot)/Math.max(dt,.001);rot=nr;inHump=humpF(d,.5,.12)}
-  spd=sp;humSet(sp);cvs.style.filter=sp>5?'blur('+Math.min(2.6,(sp-5)*.12).toFixed(2)+'px)':'none';
+  spd=sp;humSet(sp);
   if(el>DM*.6&&!susOn){susOn=true;try{YZS.hizlan();YZS.efekt('gerilim',0,Math.max(2,((DM*.4)/1000+tail.length/240)/.9))}catch(e){}}
   if(el>DM*.6&&!done&&now-hb>(420+Math.min(900,(el-DM*.6)/6))){hb=now;try{YZS.efekt('kalp',0,[.55,.2])}catch(e){}}
   if(!snd&&el>=DM){snd=true;window.__zilAt=performance.now();zilYa()} // orijinal sonuç zili (süresi %18 uzatıldı): yavaşlama fazının başında başlar, durma anında biter
   const idx=idxNow(n);
-  if(idx!==pegIdx){pegIdx=idx;if(!done){clack(Math.max(sp,2));flv+=Math.min(40,8+sp*2.2);flare()}}
+  if(idx!==pegIdx){pegIdx=idx;if(!done){clack(Math.max(sp,2));flv+=Math.min(40,8+sp*2.2)}}
   if(inHump>0){fl=Math.min(.8,inHump*.9);flv=0}
   else{flv+=(-260*fl-11*flv)*dt;fl+=flv*dt;if(fl<0){fl=0;flv=Math.max(0,flv*-.3)}if(fl>.8){fl=.8;flv=Math.min(0,flv)}}
   ptr.style.transform=`rotate(${-fl*38}deg)`;
-  stage.style.transform=sp>6?`translate(${(Math.random()-.5)*sp*.05}px,${(Math.random()-.5)*sp*.05}px)`:'';
+  
   draw();
-  if(done){window.__stopPerf=performance.now();window.__stopAc=ac&&ac.currentTime;stage.style.transform='';cvs.style.filter='none';spd=0;humStop();finishSoon(ti)}else requestAnimationFrame(f)})(last);
+  if(done){window.__stopPerf=performance.now();window.__stopAc=ac&&ac.currentTime;spd=0;humStop();finishSoon(ti)}else requestAnimationFrame(f)})(last);
 }
 function finishSoon(idx){fl=0;flv=0;ptr.style.transform='';finish(active()[idx])}
 function finish(job){
  document.getElementById('suspense').className='';document.getElementById('suspense').textContent='';
  spinning=false;hold=true;showRights();
  
- res.className='yes pop';
-  if(rights>0){const m=document.getElementById('mid');document.getElementById('midj').textContent=job;const n=4-rights;document.getElementById('midn').textContent='Şimdi '+n+'. hakkın için bas';document.getElementById('midt').textContent='Tekrar çevir';m.classList.add('on')}
- res.innerHTML=`<small style="display:block;font-size:15px;opacity:.75;margin-bottom:4px">2027'de</small><b>${esc(job)}</b> olmalısın!`;
- if(rights<=0)setTimeout(()=>{document.getElementById('end').classList.add('on');try{YZS.efekt('final')}catch(e){}},900);
+ res.className='yes';
+  if(false){const m=document.getElementById('mid');document.getElementById('midj').textContent=job;const n=4-rights;document.getElementById('midn').textContent='Şimdi '+n+'. hakkın için bas';document.getElementById('midt').textContent='Tekrar çevir';m.classList.add('on')}
+ res.innerHTML=`<small>2027'de size yakışan meslek</small><b>${esc(job)}</b>`;
+ if(rights<=0)setTimeout(()=>{document.getElementById('end').classList.add('on');try{YZS.efekt('final')}catch(e){}},2200);
 }
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 btn.onclick=spin;btn.addEventListener('pointerdown',()=>{try{audio();ac.resume()}catch(e){}});
