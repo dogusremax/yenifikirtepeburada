@@ -585,22 +585,29 @@
       if(!d||Date.now()-d[2]>600||Math.hypot(e.clientX-d[0],e.clientY-d[1])>8||document.body.classList.contains('nopin'))return;
       var n=etapAt(e.clientX,e.clientY);if(!n||n===sel)return;var q=yer(n);open(n,q[0],q[1]);},true);
   })();
-  // Etabı olmayan, adı verilmiş alanlar (örn. komşu site): kesik çizgili sınır + isim etiketi, kamera değişince güncellenir
+  // Etabı olmayan, adı verilmiş alanlar (örn. komşu site): ad etiketi görünür; etikete dokununca kesik çizgili sınır açılır
   (function(){
     var NS2='http://www.w3.org/2000/svg',sv=document.createElementNS(NS2,'svg');sv.setAttribute('class','adsvg');sv.setAttribute('aria-hidden','true');document.body.appendChild(sv);
-    var last='',LB=[];
+    var last='',LB=[],SELA=null,SC0=-1;
+    sv.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-ad]');if(!g)return;e.stopPropagation();
+      var k=g.getAttribute('data-ad');SELA=SELA===k?null:k;last='';
+      if(!SELA){home();return;}
+      var sh=shapes().filter(function(x){return String(x.ad).replace(/\s+/g,' ').trim()===k&&!+x.etap;})[0];if(!sh)return;
+      var yw=0,pt=0;sh.p.forEach(function(q){yw+=q[0];pt+=q[1];});yw/=sh.p.length;pt/=sh.p.length;
+      v.lookAt(pt,yw,innerWidth<768?32:34,900);});   // etaplar gibi alana yakınlaş; yeniden dokununca eski görünüme dön
     function ad(){
+      if(SC0!==cur){SC0=cur;SELA=null;}
       var a=shapes().filter(function(sh){return !+sh.etap&&sh.ad&&sh.p&&sh.p.length>2;}),
-        cam=v.getYaw().toFixed(2)+'/'+v.getPitch().toFixed(2)+'/'+v.getHfov().toFixed(2)+'/'+innerWidth+'/'+innerHeight+'/'+cur+'/'+a.length+'/'+night;
+        cam=v.getYaw().toFixed(2)+'/'+v.getPitch().toFixed(2)+'/'+v.getHfov().toFixed(2)+'/'+innerWidth+'/'+innerHeight+'/'+cur+'/'+a.length+'/'+night+'/'+SELA;
       if(cam!==last){last=cam;var h='';LB=[];
         a.forEach(function(sh){var P=sh.p.map(function(q){return proj(q[0],q[1]);});if(P.some(function(q){return !q;}))return;
           var cx=0,cy=1e9;P.forEach(function(q){cx+=q[0];if(q[1]<cy)cy=q[1];});cx/=P.length;cy=Math.max(150,cy-20);
-          var nm=String(sh.ad).replace(/\s+/g,' ').trim().replace(/&/g,'&amp;').replace(/</g,'&lt;'),w=Math.min(innerWidth-24,nm.length*7.4+26);
+          var raw=String(sh.ad).replace(/\s+/g,' ').trim(),nm=raw.replace(/&/g,'&amp;').replace(/</g,'&lt;'),on=SELA===raw;if(SELA&&!on)return;var w=Math.min(innerWidth-24,nm.length*7.4+26);
           var lx=Math.max(w/2+8,Math.min(innerWidth-w/2-8,cx));
           for(var g=0;g<6;g++){var hit=LB.some(function(b){return Math.abs(b[1]-cy)<30&&Math.abs(b[0]-lx)<(b[2]+w)/2+6;});if(!hit)break;cy+=30;}LB.push([lx,cy,w]);
-          h+='<polygon points="'+P.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' ')+'" fill="rgba(251,81,96,.16)" stroke="#FB5160" stroke-width="2.5" stroke-dasharray="9 6" stroke-linejoin="round"/>'+
-            '<g transform="translate('+lx.toFixed(1)+','+cy.toFixed(1)+')"><rect x="'+(-w/2).toFixed(1)+'" y="-13" width="'+w.toFixed(1)+'" height="26" rx="13" fill="rgba(5,10,48,.86)" stroke="#FB5160" stroke-width="1.5"/>'+
-            '<text x="0" y="4.5" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" font-weight="800" fill="#fff">'+nm+'</text></g>';});
+          if(on)h+='<polygon points="'+P.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' ')+'" fill="rgba(251,81,96,.16)" stroke="#FB5160" stroke-width="2.5" stroke-dasharray="9 6" stroke-linejoin="round"/>';
+          h+='<g data-ad="'+raw.replace(/"/g,'&quot;')+'" style="pointer-events:all;cursor:pointer" transform="translate('+lx.toFixed(1)+','+cy.toFixed(1)+')"><rect x="'+(-w/2).toFixed(1)+'" y="-13" width="'+w.toFixed(1)+'" height="26" rx="13" fill="'+(on?'#FB5160':'rgba(5,10,48,.86)')+'" stroke="#FB5160" stroke-width="1.5"/>'+
+            '<text x="0" y="4.5" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11.5" font-weight="800" fill="#fff" style="pointer-events:none">'+nm+'</text></g>';});
         sv.innerHTML=h;}
       requestAnimationFrame(ad);
     }
