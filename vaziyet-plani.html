@@ -389,6 +389,26 @@
   build(YEDEK);
   fetch('teslim-takvimi.json?cb='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(build).catch(function(){});
   v.on('load',paint);
+  // Komşu bakış noktalarını arka planda ısıt: sahne tamamen yüklendikten sonra, yalnızca hızlı bağlantıda ve veri tasarrufu kapalıyken
+  // yalnızca düşük çözünürlüklü seviyeler (1 ve 2) indirilir; görünür akış değişmez, geçişte ilk görüntü hemen gelir
+  var WARM={},WT=null;
+  function warmNeighbors(){
+    var c=navigator.connection||{};
+    if(c.saveData||(c.effectiveType&&c.effectiveType!=='4g'))return;
+    var i=cur,list=[],q=[];
+    SC[i].l.forEach(function(l){list.push(l[2]);});
+    var n=night?'n':'';
+    list.forEach(function(k){
+      var key=k+n;if(WARM[key])return;WARM[key]=1;
+      [[1,1],[2,2]].forEach(function(L){'flbrud'.split('').forEach(function(f){for(var y=0;y<L[1];y++)for(var x=0;x<L[1];x++)q.push('assets/vr/s'+key+'/'+L[0]+'/'+f+y+'_'+x+'.jpg');});});
+    });
+    (function next(){if(!q.length)return;var u=q.shift(),im=new Image();im.onload=im.onerror=function(){setTimeout(next,60);};im.src=u;})();
+  }
+  // sahne yüklenene kadar bekle (olay yerine yoklama: diğer 'load' dinleyicileriyle çakışmaz), sonra boşta çalıştır
+  function warmSoon(){clearTimeout(WT);var t0=Date.now();(function chk(){
+    if(!v.isLoaded()){if(Date.now()-t0<30000)WT=setTimeout(chk,500);return;}
+    WT=setTimeout(function(){if('requestIdleCallback' in window)requestIdleCallback(warmNeighbors,{timeout:4000});else warmNeighbors();},1500);})();}
+  warmSoon();v.on('scenechange',warmSoon);
 
   // sayaçlar
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
