@@ -64,8 +64,12 @@
   .pin .lb i{width:7px;height:7px;border-radius:50%;background:var(--c,#FBBF24);flex:none}
   @media (max-width:600px){.pin .lb{padding:4px 8px;font-size:10.5px;gap:5px;border-radius:9px}.pin .lb i{width:6px;height:6px}}
   body.yakin .pin .lb{padding:3px 7px;font-size:9.5px;border-radius:8px}body.yakin .pin .ln{height:calc(var(--ph,30px)*.7)}body.yakin .pin .lb{bottom:calc(var(--ph,30px)*.7)}
-  body.uzak .pin .lb{padding:0;min-width:20px;height:20px;justify-content:center;border-radius:10px;font-size:9.5px;gap:0}body.uzak .pin .lb i{display:none}
+  body.uzak .pin:not(.sitehs) .lb{padding:0;min-width:20px;height:20px;justify-content:center;border-radius:10px;font-size:9.5px;gap:0}body.uzak .pin:not(.sitehs) .lb i{display:none}
   body.uzak .pin .ln{height:calc(var(--ph,30px)*.45)}body.uzak .pin .lb{bottom:calc(var(--ph,30px)*.45)}
+  .pin .lb span.sn{white-space:normal;max-width:160px;text-align:center;line-height:1.15}
+  .pin.sitehs .dt{background:#FB5160;box-shadow:0 0 0 4px rgba(251,81,96,.3),0 0 12px 3px rgba(251,81,96,.6)}
+  body.uzak .pin.sitehs:not(.sel) .lb,body.uzak .pin.sitehs:not(.sel) .ln{display:none}
+  body.uzak .pin.sitehs:not(.sel) .dt{width:14px;height:14px;left:-7px;top:-7px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.5)}
   .pin:hover .lb,.pin.sel .lb{background:rgba(220,28,46,.78);border-color:rgba(255,255,255,.7);box-shadow:0 0 0 4px rgba(220,28,46,.3),0 6px 18px rgba(0,0,0,.45)}
   .pin span{pointer-events:none}
   /* sahne geçişi */
@@ -470,7 +474,10 @@
     SC.forEach(function(s,i){['','n'].forEach(function(nx){var id='s'+(i+1)+nx;
       s.e.forEach(function(e,q){try{v.removeHotSpot('e'+q,id);}catch(_){}});
       DZ.sc[i].pins.forEach(function(pn,q){if(!pn[2])return;v.addHotSpot({id:'e'+q,yaw:pn[0],pitch:pn[1],cssClass:'etaphs',createTooltipFunc:pinEl,createTooltipArgs:[pn[2]],
-        clickHandlerFunc:function(){open(pn[2],pn[0],pn[1]);}},id);});});});
+        clickHandlerFunc:function(){open(pn[2],pn[0],pn[1]);}},id);});
+      for(var z=0;z<16;z++){try{v.removeHotSpot('a'+z,id);}catch(_){}}
+      var q2=0;(DZ.sc[i].shapes||[]).forEach(function(sh){if(+sh.etap||!sh.ad||!sh.p||sh.p.length<3||!window.__cen)return;var c=window.__cen(sh),nm=nrmAd(sh.ad);
+        v.addHotSpot({id:'a'+q2,yaw:c[0],pitch:c[1],cssClass:'etaphs sitehs',createTooltipFunc:window.__siteEl,createTooltipArgs:[nm,q2],clickHandlerFunc:function(){window.__pickSite(nm);}},id);q2++;});});});
     prune();paint();
   }
   // sahne yüklenmeden düzen gelirse eski/çift numaralar ekranda kalabiliyor: geçerli sahnede olmayan numaraları sil
@@ -594,55 +601,26 @@
   })();
   // Etabı olmayan, adı verilmiş alanlar (örn. komşu site): ad etiketi görünür; etikete dokununca kesik çizgili sınır açılır
   (function(){
-    var NS2='http://www.w3.org/2000/svg',sv=document.createElementNS(NS2,'svg');sv.setAttribute('class','adsvg');sv.setAttribute('aria-hidden','true');document.body.appendChild(sv);
-    var last='',LB=[],SELA=null,SC0=-1,UZ0=null,UZH=innerWidth<600?100:85;
-    sv.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-ad]');if(!g)return;e.stopPropagation();
-      var k=g.getAttribute('data-ad');
-      if(SELA===k){SELA=null;SITE=false;hl(0);last='';home();return;}
+    var SELA=null,SC0=-1,UZ0=null,UZH=innerWidth<600?100:85,lastSel='~';
+    // alanın merkezi (birim vektör ortalaması): işaret, etap numaraları gibi panoramanın kendi işaret sistemine konur, kaymaz
+    window.__cen=function(sh){var x=0,y=0,z=0,r=Math.PI/180;sh.p.forEach(function(q){var c=Math.cos(q[1]*r);x+=c*Math.cos(q[0]*r);y+=c*Math.sin(q[0]*r);z+=Math.sin(q[1]*r);});
+      return [Math.atan2(y,x)/r,Math.atan2(z,Math.sqrt(x*x+y*y))/r];};
+    window.__siteEl=function(div,a){div.classList.add('pin');div.dataset.ad=a[0];
+      div.style.setProperty('--ph',(innerWidth<600?[24,46,68]:[28,54,80])[a[1]%3]+'px');div.style.setProperty('--c','#FB5160');
+      var nm=document.createElement('span');nm.className='sn';nm.textContent=a[0];
+      div.innerHTML='<i class="ln"></i><i class="dt"></i><b class="lb"><i></i></b>';div.querySelector('.lb').appendChild(nm);};
+    window.__pickSite=function(k){
+      if(SELA===k){SELA=null;SITE=false;hl(0);home();return;}
       if(card.classList.contains('on'))close();
-      SELA=k;SITE=true;SELYP=null;hl(k);last='';loopOn();   // etaplardaki gibi: çevre kararır, sınır parlayıp kendini çizer
+      SELA=k;SITE=true;SELYP=null;hl(k);loopOn();   // etaplardaki gibi: çevre kararır, sınır parlayıp kendini çizer
       var sh=shapes().filter(function(x){return nrmAd(x.ad)===k&&!+x.etap;})[0];if(!sh)return;
-      var yw=0,pt=0;sh.p.forEach(function(q){yw+=q[0];pt+=q[1];});yw/=sh.p.length;pt/=sh.p.length;
-      v.lookAt(pt,yw,innerWidth<768?32:34,900);});   // alana yakınlaş; yeniden dokununca eski görünüme dön
+      var c=window.__cen(sh);v.lookAt(c[1],c[0],innerWidth<768?32:34,900);};   // alana yakınlaş; yeniden dokununca eski görünüme dön
     function ad(){
       if(SC0!==cur){SC0=cur;if(SELA){SELA=null;SITE=false;hl(0);}}
       if(SELA&&sel){SELA=null;SITE=false;}
-      var YK=v.getHfov()<=58,UZ=v.getHfov()>=UZH;document.body.classList.toggle('yakin',YK);document.body.classList.toggle('uzak',UZ);if(UZ!==UZ0){UZ0=UZ;[].forEach.call(document.querySelectorAll('.pin'),function(p){var sp=p.querySelector('.lb span');if(sp)sp.textContent=(UZ||innerWidth<600)?p.dataset.n:p.dataset.n+'. Etap';});}
-      var a=shapes().filter(function(sh){return !+sh.etap&&sh.ad&&sh.p&&sh.p.length>2;}),
-        cam=v.getYaw().toFixed(2)+'/'+v.getPitch().toFixed(2)+'/'+v.getHfov().toFixed(2)+'/'+innerWidth+'/'+innerHeight+'/'+cur+'/'+a.length+'/'+night+'/'+SELA+'/'+(v.getHfov()<=58?1:0)+(UZ?'u':'');
-      if(cam!==last){last=cam;var h='<defs><linearGradient id="adg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FB5160"/><stop offset="1" stop-color="#B91C2E"/></linearGradient></defs>';LB=[];
-        // etap numaraları engel sayılır: site pini onların üstüne binmesin
-        var OB=[];try{DZ.sc[cur].pins.forEach(function(pn){if(!pn[2])return;var q=proj(pn[0],pn[1]);if(q)OB.push([q[0],q[1],20]);});}catch(e){}
-        var LBL=[];
-        a.forEach(function(sh){var P=sh.p.map(function(q){return proj(q[0],q[1]);});if(P.some(function(q){return !q;}))return;
-          var cx=0,cy=0;P.forEach(function(q){cx+=q[0];cy+=q[1];});cx/=P.length;cy/=P.length;
-          if(cx<-20||cx>innerWidth+20)return;
-          var raw=String(sh.ad).replace(/\s+/g,' ').trim(),on=SELA===raw;
-          LBL.push({raw:raw,cx:cx,cy:cy,on:on});});
-        // etap pinleriyle aynı stil: yuvarlak pin + altında ad; çakışırsa dikey kaydırılır
-        LBL.sort(function(x,y){return (y.on?1:0)-(x.on?1:0);});
-        LBL.forEach(function(L){
-          // ad alt alta satırlara bölünür (en çok ~13 harf)
-          var wd=L.raw.split(' '),ln=[],cur2='';wd.forEach(function(x){if(cur2&&(cur2+' '+x).length>18){ln.push(cur2);cur2=x;}else cur2=cur2?cur2+' '+x:x;});if(cur2)ln.push(cur2);
-          var mx=0;ln.forEach(function(t){if(t.length>mx)mx=t.length;});
-          var K=YK?.78:1,w=Math.max(40,mx*6.6+22)*K,hh=(ln.length*13+10)*K,tx0=L.cx,ty0=L.cy,pl=(UZ?18:30)*K;
-          // direğin ucu (siteyi gösteren nokta) hiç oynamaz; çakışma olursa yalnız direk uzar
-          var okk=[0,1].some(function(k){var P2=(UZ?18:30)*K+k*(hh+8),x1=tx0-w/2,x2=tx0+w/2,y1=ty0-P2-hh,y2=ty0-P2;
-            var bad=LB.some(function(b){return x1<b[2]+3&&x2>b[0]-3&&y1<b[3]+3&&y2>b[1]-3;})||
-              OB.some(function(o){return x1<o[0]+46&&x2>o[0]-46&&y1<o[1]+8&&y2>o[1]-60;});
-            pl=P2;return !bad;});
-          if(!okk&&!L.on){h+='<g data-ad="'+L.raw.replace(/"/g,'&quot;')+'" style="pointer-events:all;cursor:pointer" transform="translate('+tx0.toFixed(1)+','+ty0.toFixed(1)+')"><circle r="16" fill="transparent"/><circle r="7" fill="#FB5160" stroke="#fff" stroke-width="2" style="filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))"/></g>';return;}
-          LB.push([tx0-w/2,ty0-pl-hh,tx0+w/2,ty0-pl]);
-          var dx=Math.max(w/2+6-tx0,Math.min(innerWidth-w/2-6-tx0,0)),tx=ln.map(function(t,i){return '<text x="'+(6*K).toFixed(1)+'" y="'+(-pl-hh+14*K+i*13*K)+'" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="'+(11*K).toFixed(1)+'" font-weight="700" fill="#fff" style="pointer-events:none">'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text>';}).join('');
-          h+='<g data-ad="'+L.raw.replace(/"/g,'&quot;')+'" style="pointer-events:all;cursor:pointer" transform="translate('+tx0.toFixed(1)+','+ty0.toFixed(1)+')">'+
-            '<line x1="0" y1="0" x2="0" y2="'+(-pl)+'" stroke="#fff" stroke-opacity=".75" stroke-width="1"/>'+
-            '<circle r="3.5" fill="#fff" style="filter:drop-shadow(0 0 5px rgba(255,255,255,.9))"/><circle r="7" fill="rgba(255,255,255,.22)"/>'+
-            '<g transform="translate('+dx.toFixed(1)+',0)">'+
-            (L.on?'<rect x="'+(-w/2-4).toFixed(1)+'" y="'+(-pl-hh-4)+'" width="'+(w+8).toFixed(1)+'" height="'+(hh+8)+'" rx="15" fill="rgba(220,28,46,.35)"/>':'')+
-            '<rect x="'+(-w/2).toFixed(1)+'" y="'+(-pl-hh)+'" width="'+w.toFixed(1)+'" height="'+hh+'" rx="11" fill="'+(L.on?'rgba(220,28,46,.85)':'rgba(14,22,48,.62)')+'" stroke="rgba(255,255,255,.4)" stroke-width="1" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))"/>'+
-            '<circle cx="'+(-w/2+10*K).toFixed(1)+'" cy="'+(-pl-hh/2).toFixed(1)+'" r="3.5" fill="#FB5160"/>'+tx+'</g>'+
-            '<rect x="'+(-w/2+dx).toFixed(1)+'" y="'+(-pl-hh)+'" width="'+w.toFixed(1)+'" height="'+(pl+hh)+'" fill="transparent"/>'+'</g>';});
-        sv.innerHTML=h;}
+      var hf=v.getHfov(),UZ=hf>=UZH;document.body.classList.toggle('yakin',hf<=58);document.body.classList.toggle('uzak',UZ);
+      if(UZ!==UZ0){UZ0=UZ;[].forEach.call(document.querySelectorAll('.pin'),function(p){var sp=p.querySelector('.lb span:not(.sn)');if(sp&&p.dataset.n)sp.textContent=(UZ||innerWidth<600)?p.dataset.n:p.dataset.n+'. Etap';});}
+      var cs=String(SELA);if(cs!==lastSel){lastSel=cs;[].forEach.call(document.querySelectorAll('.pin[data-ad]'),function(p){p.classList.toggle('sel',p.dataset.ad===SELA);});}
       requestAnimationFrame(ad);
     }
     requestAnimationFrame(ad);
