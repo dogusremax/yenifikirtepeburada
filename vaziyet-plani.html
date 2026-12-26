@@ -461,7 +461,8 @@
   function close(){card.classList.remove('on');if(sel)home();sel=null;mark(0);hl(0);}
 
   // Umut'un düzenleme sayfasında (vaziyet-duzenle.html) yaptığı düzen: pin yerleri ve etaplara bağlı bloklar
-  var DZ=null,HL=0,svg=null;
+  var DZ=null,HL=0,svg=null,SITE=false;
+  function nrmAd(x){return String(x).replace(/\s+/g,' ').trim();}
   fetch('assets/vr/duzen.json?cb='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
     if(!j||!j.sc||j.sc.length!==SC.length)return;DZ=j;
     if(v.isLoaded())applyDZ();else{var o=function(){v.off('load',o);applyDZ();};v.on('load',o);}  // sahne yüklenmeden değiştirilirse eski numaralar kalıyor
@@ -597,13 +598,16 @@
     var NS2='http://www.w3.org/2000/svg',sv=document.createElementNS(NS2,'svg');sv.setAttribute('class','adsvg');sv.setAttribute('aria-hidden','true');document.body.appendChild(sv);
     var last='',LB=[],SELA=null,SC0=-1;
     sv.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-ad]');if(!g)return;e.stopPropagation();
-      var k=g.getAttribute('data-ad');SELA=SELA===k?null:k;last='';
-      if(!SELA){home();return;}
-      var sh=shapes().filter(function(x){return String(x.ad).replace(/\s+/g,' ').trim()===k&&!+x.etap;})[0];if(!sh)return;
+      var k=g.getAttribute('data-ad');
+      if(SELA===k){SELA=null;SITE=false;hl(0);last='';home();return;}
+      if(card.classList.contains('on'))close();
+      SELA=k;SITE=true;SELYP=null;hl(k);last='';loopOn();   // etaplardaki gibi: çevre kararır, sınır parlayıp kendini çizer
+      var sh=shapes().filter(function(x){return nrmAd(x.ad)===k&&!+x.etap;})[0];if(!sh)return;
       var yw=0,pt=0;sh.p.forEach(function(q){yw+=q[0];pt+=q[1];});yw/=sh.p.length;pt/=sh.p.length;
-      v.lookAt(pt,yw,innerWidth<768?32:34,900);});   // etaplar gibi alana yakınlaş; yeniden dokununca eski görünüme dön
+      v.lookAt(pt,yw,innerWidth<768?32:34,900);});   // alana yakınlaş; yeniden dokununca eski görünüme dön
     function ad(){
-      if(SC0!==cur){SC0=cur;SELA=null;}
+      if(SC0!==cur){SC0=cur;if(SELA){SELA=null;SITE=false;hl(0);}}
+      if(SELA&&sel){SELA=null;SITE=false;}
       var YK=v.getHfov()<=58;document.body.classList.toggle('yakin',YK);
       var a=shapes().filter(function(sh){return !+sh.etap&&sh.ad&&sh.p&&sh.p.length>2;}),
         cam=v.getYaw().toFixed(2)+'/'+v.getPitch().toFixed(2)+'/'+v.getHfov().toFixed(2)+'/'+innerWidth+'/'+innerHeight+'/'+cur+'/'+a.length+'/'+night+'/'+SELA+'/'+(v.getHfov()<=58?1:0);
@@ -615,7 +619,6 @@
           var cx=0,cy=0;P.forEach(function(q){cx+=q[0];cy+=q[1];});cx/=P.length;cy/=P.length;
           if(cx<-20||cx>innerWidth+20)return;
           var raw=String(sh.ad).replace(/\s+/g,' ').trim(),on=SELA===raw;
-          if(on)h+='<polygon points="'+P.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' ')+'" fill="rgba(251,81,96,.16)" stroke="#FB5160" stroke-width="2.5" stroke-dasharray="9 6" stroke-linejoin="round"/>';
           LBL.push({raw:raw,cx:cx,cy:cy,on:on});});
         // etap pinleriyle aynı stil: yuvarlak pin + altında ad; çakışırsa dikey kaydırılır
         LBL.sort(function(x,y){return (y.on?1:0)-(x.on?1:0);});
@@ -664,7 +667,7 @@
   var LOOP=false,CAM='',TMAX=4.712;
   function loopOn(){if(!LOOP){LOOP=true;CAM='';requestAnimationFrame(loop);}}
   function loop(){
-    if(!card.classList.contains('on')){LOOP=false;return;}
+    if(!card.classList.contains('on')&&!SITE){LOOP=false;return;}
     var cam=v.getYaw().toFixed(3)+'/'+v.getPitch().toFixed(3)+'/'+v.getHfov().toFixed(3)+'/'+innerWidth+'/'+innerHeight+'/'+HL+'/'+cur+'/'+(DZ?1:0)+'/'+card.offsetHeight,
       live=(performance.now()-T0)/1000<TMAX+.1;
     if(!live&&cam===CAM&&(!HL||svg&&svg.isConnected)){requestAnimationFrame(loop);return;}
@@ -672,7 +675,7 @@
     if(HL){
       if(!svg||!svg.isConnected){var rc=document.querySelector('#pano .pnlm-render-container');if(rc){svg=mk('svg',{'class':'hlsvg'});rc.insertBefore(svg,rc.querySelector('canvas').nextSibling);KEY='';}}
       if(svg){var c=E[HL]?ST[E[HL].st][1]:'#FB5160',PS=[];
-        var SH=shapes().filter(function(sh){return +sh.etap===HL;});
+        var SH=shapes().filter(function(sh){return typeof HL==='string'?(!+sh.etap&&nrmAd(sh.ad)===HL):+sh.etap===HL;});
         // bu bakış noktasında sınırı çizilmemiş etap: numaranın çevresini daire ile vurgula
         if(!SH.length&&SELYP)SH=[{p:daire(SELYP[0],SELYP[1])}];
         SH.forEach(function(sh){var P=sh.p.map(function(q){return proj(q[0],q[1]);});if(!P.some(function(q){return !q;}))PS.push(P);});
