@@ -64,6 +64,8 @@
   .pin .lb i{width:7px;height:7px;border-radius:50%;background:var(--c,#FBBF24);flex:none}
   @media (max-width:600px){.pin .lb{padding:4px 8px;font-size:10.5px;gap:5px;border-radius:9px}.pin .lb i{width:6px;height:6px}}
   body.yakin .pin .lb{padding:3px 7px;font-size:9.5px;border-radius:8px}body.yakin .pin .ln{height:calc(var(--ph,30px)*.7)}body.yakin .pin .lb{bottom:calc(var(--ph,30px)*.7)}
+  body.uzak .pin .lb{padding:0;min-width:20px;height:20px;justify-content:center;border-radius:10px;font-size:9.5px;gap:0}body.uzak .pin .lb i{display:none}
+  body.uzak .pin .ln{height:calc(var(--ph,30px)*.45)}body.uzak .pin .lb{bottom:calc(var(--ph,30px)*.45)}
   .pin:hover .lb,.pin.sel .lb{background:rgba(220,28,46,.78);border-color:rgba(255,255,255,.7);box-shadow:0 0 0 4px rgba(220,28,46,.3),0 6px 18px rgba(0,0,0,.45)}
   .pin span{pointer-events:none}
   /* sahne geçişi */
@@ -593,7 +595,7 @@
   // Etabı olmayan, adı verilmiş alanlar (örn. komşu site): ad etiketi görünür; etikete dokununca kesik çizgili sınır açılır
   (function(){
     var NS2='http://www.w3.org/2000/svg',sv=document.createElementNS(NS2,'svg');sv.setAttribute('class','adsvg');sv.setAttribute('aria-hidden','true');document.body.appendChild(sv);
-    var last='',LB=[],SELA=null,SC0=-1;
+    var last='',LB=[],SELA=null,SC0=-1,UZ0=null,UZH=innerWidth<600?100:85;
     sv.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-ad]');if(!g)return;e.stopPropagation();
       var k=g.getAttribute('data-ad');
       if(SELA===k){SELA=null;SITE=false;hl(0);last='';home();return;}
@@ -605,9 +607,9 @@
     function ad(){
       if(SC0!==cur){SC0=cur;if(SELA){SELA=null;SITE=false;hl(0);}}
       if(SELA&&sel){SELA=null;SITE=false;}
-      var YK=v.getHfov()<=58;document.body.classList.toggle('yakin',YK);
+      var YK=v.getHfov()<=58,UZ=v.getHfov()>=UZH;document.body.classList.toggle('yakin',YK);document.body.classList.toggle('uzak',UZ);if(UZ!==UZ0){UZ0=UZ;[].forEach.call(document.querySelectorAll('.pin'),function(p){var sp=p.querySelector('.lb span');if(sp)sp.textContent=(UZ||innerWidth<600)?p.dataset.n:p.dataset.n+'. Etap';});}
       var a=shapes().filter(function(sh){return !+sh.etap&&sh.ad&&sh.p&&sh.p.length>2;}),
-        cam=v.getYaw().toFixed(2)+'/'+v.getPitch().toFixed(2)+'/'+v.getHfov().toFixed(2)+'/'+innerWidth+'/'+innerHeight+'/'+cur+'/'+a.length+'/'+night+'/'+SELA+'/'+(v.getHfov()<=58?1:0);
+        cam=v.getYaw().toFixed(2)+'/'+v.getPitch().toFixed(2)+'/'+v.getHfov().toFixed(2)+'/'+innerWidth+'/'+innerHeight+'/'+cur+'/'+a.length+'/'+night+'/'+SELA+'/'+(v.getHfov()<=58?1:0)+(UZ?'u':'');
       if(cam!==last){last=cam;var h='<defs><linearGradient id="adg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FB5160"/><stop offset="1" stop-color="#B91C2E"/></linearGradient></defs>';LB=[];
         // etap numaraları engel sayılır: site pini onların üstüne binmesin
         var OB=[];try{DZ.sc[cur].pins.forEach(function(pn){if(!pn[2])return;var q=proj(pn[0],pn[1]);if(q)OB.push([q[0],q[1],20]);});}catch(e){}
@@ -623,12 +625,13 @@
           // ad alt alta satırlara bölünür (en çok ~13 harf)
           var wd=L.raw.split(' '),ln=[],cur2='';wd.forEach(function(x){if(cur2&&(cur2+' '+x).length>18){ln.push(cur2);cur2=x;}else cur2=cur2?cur2+' '+x:x;});if(cur2)ln.push(cur2);
           var mx=0;ln.forEach(function(t){if(t.length>mx)mx=t.length;});
-          var K=YK?.78:1,w=Math.max(40,mx*6.6+22)*K,hh=(ln.length*13+10)*K,tx0=L.cx,ty0=L.cy,pl=30*K;
+          var K=YK?.78:1,w=Math.max(40,mx*6.6+22)*K,hh=(ln.length*13+10)*K,tx0=L.cx,ty0=L.cy,pl=(UZ?18:30)*K;
           // direğin ucu (siteyi gösteren nokta) hiç oynamaz; çakışma olursa yalnız direk uzar
-          [0,1,2,3,4].some(function(k){var P2=30*K+k*(hh+8),x1=tx0-w/2,x2=tx0+w/2,y1=ty0-P2-hh,y2=ty0-P2;
+          var okk=[0,1].some(function(k){var P2=(UZ?18:30)*K+k*(hh+8),x1=tx0-w/2,x2=tx0+w/2,y1=ty0-P2-hh,y2=ty0-P2;
             var bad=LB.some(function(b){return x1<b[2]+3&&x2>b[0]-3&&y1<b[3]+3&&y2>b[1]-3;})||
               OB.some(function(o){return x1<o[0]+46&&x2>o[0]-46&&y1<o[1]+8&&y2>o[1]-60;});
             pl=P2;return !bad;});
+          if(!okk&&!L.on){h+='<g data-ad="'+L.raw.replace(/"/g,'&quot;')+'" style="pointer-events:all;cursor:pointer" transform="translate('+tx0.toFixed(1)+','+ty0.toFixed(1)+')"><circle r="16" fill="transparent"/><circle r="7" fill="#FB5160" stroke="#fff" stroke-width="2" style="filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))"/></g>';return;}
           LB.push([tx0-w/2,ty0-pl-hh,tx0+w/2,ty0-pl]);
           var dx=Math.max(w/2+6-tx0,Math.min(innerWidth-w/2-6-tx0,0)),tx=ln.map(function(t,i){return '<text x="'+(6*K).toFixed(1)+'" y="'+(-pl-hh+14*K+i*13*K)+'" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="'+(11*K).toFixed(1)+'" font-weight="700" fill="#fff" style="pointer-events:none">'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text>';}).join('');
           h+='<g data-ad="'+L.raw.replace(/"/g,'&quot;')+'" style="pointer-events:all;cursor:pointer" transform="translate('+tx0.toFixed(1)+','+ty0.toFixed(1)+')">'+
