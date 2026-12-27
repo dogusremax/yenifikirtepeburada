@@ -331,7 +331,7 @@
   function setNight(on){
     if(NOGL&&on!==night){try{sessionStorage.setItem('vzBak',JSON.stringify([cur+1,v.getPitch(),v.getYaw(),v.getHfov(),on]));}catch(e){}
       location.replace(location.pathname+(on?'?gece=1':''));return;}
-    night=on;document.body.classList.toggle('night',on);$('tgl').setAttribute('aria-pressed',on);
+    warmAbort();night=on;document.body.classList.toggle('night',on);$('tgl').setAttribute('aria-pressed',on);
     var id=sid(cur+1);if(v.getScene()!==id)v.loadScene(id,v.getPitch(),v.getYaw(),v.getHfov());
     if(!AUTO)try{history.replaceState(null,'',on?'?gece=1':location.pathname);}catch(e){}
   }
@@ -404,24 +404,29 @@
   v.on('load',paint);
   // Komşu bakış noktalarını arka planda ısıt: sahne tamamen yüklendikten sonra, yalnızca hızlı bağlantıda ve veri tasarrufu kapalıyken
   // yalnızca düşük çözünürlüklü seviyeler (1 ve 2) indirilir; görünür akış değişmez, geçişte ilk görüntü hemen gelir
-  var WARM={},WT=null;
+  var WARM={},WT=null,WQ=[],WRUN=false;
+  function warmPump(){WRUN=true;(function next(){if(!WQ.length){WRUN=false;return;}var u=WQ.shift();if(u.charAt(0)==='#'){WARM[u.slice(1)]=2;return next();}var im=new Image();im.onload=im.onerror=function(){setTimeout(next,60);};im.src=u;})();}
+  // kullanıcı sahne/gün-gece değiştirince kuyruk durur: ısıtma, görünen sahnenin indirmesiyle yarışmasın
+  function warmAbort(){WQ.length=0;for(var k in WARM)if(WARM[k]===1)delete WARM[k];}
   function warmNeighbors(){
     var c=navigator.connection||{};
     if(c.saveData||(c.effectiveType&&c.effectiveType!=='4g'))return;
-    var i=cur,list=[],q=[];
-    SC[i].l.forEach(function(l){list.push(l[2]);});
-    var n=night?'n':'';
-    list.forEach(function(k){
-      var key=k+n;if(WARM[key])return;WARM[key]=1;
-      [[1,1],[2,2]].forEach(function(L){'flbrud'.split('').forEach(function(f){for(var y=0;y<L[1];y++)for(var x=0;x<L[1];x++)q.push('assets/vr/s'+key+'/'+L[0]+'/'+f+y+'_'+x+'.jpg');});});
+    var i=cur,jobs=[];
+    // önce şu anki sahnenin gündüz/gece karşılığı (geçişte karanlık yama kalmasın), sonra komşular
+    jobs.push([i+1,night?'':'n',3]);
+    SC[i].l.forEach(function(l){jobs.push([l[2],night?'n':'']);});
+    jobs.forEach(function(j){
+      var key=j[0]+j[1];if(WARM[key])return;WARM[key]=1;
+      [[1,1],[2,2],[3,4]].forEach(function(L){if(L[0]>(j[2]||2))return;'flbrud'.split('').forEach(function(f){for(var y=0;y<L[1];y++)for(var x=0;x<L[1];x++)WQ.push('assets/vr/s'+key+'/'+L[0]+'/'+f+y+'_'+x+'.jpg');});});
+      WQ.push('#'+key);
     });
-    (function next(){if(!q.length)return;var u=q.shift(),im=new Image();im.onload=im.onerror=function(){setTimeout(next,60);};im.src=u;})();
+    if(!WRUN)warmPump();
   }
   // sahne yüklenene kadar bekle (olay yerine yoklama: diğer 'load' dinleyicileriyle çakışmaz), sonra boşta çalıştır
   function warmSoon(){clearTimeout(WT);var t0=Date.now();(function chk(){
     if(!v.isLoaded()){if(Date.now()-t0<30000)WT=setTimeout(chk,500);return;}
     WT=setTimeout(function(){if('requestIdleCallback' in window)requestIdleCallback(warmNeighbors,{timeout:4000});else warmNeighbors();},1500);})();}
-  warmSoon();v.on('scenechange',warmSoon);
+  warmSoon();v.on('scenechange',function(){warmAbort();warmSoon();});
 
   // sayaçlar
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
